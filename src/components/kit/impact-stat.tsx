@@ -47,7 +47,7 @@ export function CountUp({ value, prefix = "", format = plain }: CountUpProps) {
 export function ImpactStat({ label, source, ...count }: CountUpProps & { label: string; source: string }) {
   return (
     <div>
-      <p className="text-4xl leading-none font-semibold tracking-[-0.045em] whitespace-nowrap md:text-5xl"><CountUp {...count} /></p>
+      <p className="text-4xl leading-none font-bold tracking-[-0.045em] whitespace-nowrap md:text-5xl"><CountUp {...count} /></p>
       <p className="mt-2.5 text-base font-medium">{label}</p>
       <p className="mt-0.5 text-sm text-muted-foreground">{source}</p>
     </div>

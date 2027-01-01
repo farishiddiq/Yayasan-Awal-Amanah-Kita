@@ -56,7 +56,7 @@ function App() {
       <div id="top" className="relative">
         <div aria-hidden className="dotgrid absolute inset-x-0 top-0 h-64 [mask-image:linear-gradient(#000,transparent)]" />
         <div className="shell relative pt-14 pb-16 md:pt-20 md:pb-24">
-          <motion.h1 {...rise(0)} className="max-w-4xl text-[clamp(2.5rem,1.1rem+5.2vw,4.75rem)] leading-[1.03] font-semibold tracking-[-0.045em]">Philanthropy Design System</motion.h1>
+          <motion.h1 {...rise(0)} className="max-w-4xl text-[clamp(2.5rem,1.1rem+5.2vw,4.75rem)] leading-[1.03] font-extrabold tracking-[-0.045em]">Philanthropy Design System</motion.h1>
           <motion.p {...rise(0.08)} className="mt-5 max-w-2xl text-lg leading-relaxed md:text-xl">Komponen dan aturan untuk menerima, mencatat, dan memperlihatkan donasi. Ubah nominalnya, dan lihat semuanya ikut bergerak.</motion.p>
           <motion.div {...rise(0.16)} className="mt-10"><Board /></motion.div>
         </div>
@@ -98,9 +98,9 @@ function App() {
           <Section id="pasang" title="Pasang dalam satu perintah" intro="Butuh proyek React dengan Tailwind CSS v4 dan shadcn/ui. Token warna ikut terpasang bersama komponen pertama.">
             <div className="grid gap-4">
               {[["Mulai dari proyek shadcn/ui", "npx shadcn@latest init"], ["Tambahkan komponen", `npx shadcn@latest add ${REGISTRY}/pledge-panel.json`]].map(([label, cmd]) => (
-                <div key={cmd} className="rounded-2xl border bg-muted p-1">
+                <div key={cmd} className="rounded-3xl bg-muted p-1.5">
                   <p className="px-3 py-2 text-[15px] font-medium">{label}</p>
-                  <div className="flex items-center gap-2 rounded-xl border bg-background py-2 ps-4 pe-2"><code className="min-w-0 flex-1 font-mono text-sm break-all">{cmd}</code><CopyButton text={cmd} label="Salin perintah" /></div>
+                  <div className="flex items-center gap-2 rounded-[1.25rem] bg-background py-2 ps-4 pe-2"><code className="min-w-0 flex-1 font-mono text-sm break-all">{cmd}</code><CopyButton text={cmd} label="Salin perintah" /></div>
                 </div>
               ))}
             </div>

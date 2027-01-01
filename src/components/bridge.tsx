@@ -35,32 +35,32 @@ const line = (f: (x: number) => number, from: number, to: number) => {
   for (let x = from; x <= to; x += 10) d += `${d ? "L" : "M"}${x} ${f(x).toFixed(1)}`
   return d
 }
-const ground = (x: number) => {
-  const d = Math.min(x, W - x)
-  if (d < 165) return 298 + Math.sin(x / 40) * 2
-  return 298 + ((d - 165) / 70) ** 1.5 * 150
+/* A rolling ridge line, closed down to the river. */
+const ridge = (top: number, swing: number, phase: number) => {
+  let d = `M-440 ${H}`
+  for (let x = -440; x <= W + 440; x += 20) d += `L${x} ${(top + Math.sin(x / 170 + phase) * swing + Math.sin(x / 67 + phase * 2) * swing * 0.35).toFixed(1)}`
+  return `${d}L${W + 440} ${H}Z`
 }
-const bank = (() => {
-  const out: [number, number][] = []
-  for (let x = -423; x < W + 420; x += 11) for (let y = 304; y < H; y += 11) if (y > ground(x) + 4) out.push([x, y])
-  return out
-})()
+const FAR = ridge(196, 40, 1.1)
+const NEAR = ridge(262, 24, 3.4)
+const trees = [[-360, 34], [-290, 26], [-205, 38], [-130, 28], [-58, 34], [W + 60, 36], [W + 138, 27], [W + 210, 38], [W + 300, 30], [W + 372, 36]]
 
 function Child({ i }: { i: number }) {
   return (
     <g transform={`translate(${-i * 21} 0)`}>
       <g style={{ animation: `bob 0.9s ${i * 0.17}s ease-in-out infinite` }}>
-        <path d="M-3 -11V0M3 -11V0" stroke="var(--foreground)" strokeWidth="2.6" strokeLinecap="round" />
-        <rect x="-10" y="-27" width="7" height="12" rx="3" fill="var(--brand)" />
-        <rect x="-5.5" y="-29" width="11" height="14" rx="3.5" fill="var(--background)" stroke="var(--foreground)" strokeWidth="1.6" />
-        <rect x="-5.5" y="-16.5" width="11" height="8" rx="2" fill="oklch(0.58 0.21 27)" />
-        <circle cy="-35" r="5" fill="var(--foreground)" />
+        <path d="M-3 -11V0M3 -11V0" stroke="var(--skin)" strokeWidth="2.6" strokeLinecap="round" />
+        <rect x="-10" y="-27" width="7" height="12" rx="3" fill="oklch(0.36 0.07 255)" />
+        <rect x="-5.5" y="-29" width="11" height="14" rx="3.5" fill="white" />
+        <rect x="-5.5" y="-16.5" width="11" height="8" rx="2" fill="oklch(0.52 0.19 25)" />
+        <circle cy="-35" r="5" fill="var(--skin)" />
+        <path d="M-5.3 -35.5a5.3 5.3 0 0 1 10.6 0z" fill="oklch(0.22 0.02 60)" />
       </g>
     </g>
   )
 }
 
-function Scene({ cables, built, given, label }: { cables: number; built: number; given: number; label: string }) {
+function Scene({ stage, cables, built, given, label }: { stage: number; cables: number; built: number; given: number; label: string }) {
   const full = Math.floor(given)
   const part = given - full
   const walked = Math.min(TOTAL, built + full)
@@ -69,32 +69,35 @@ function Scene({ cables, built, given, label }: { cables: number; built: number;
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="block w-full overflow-visible" role="img" aria-label={label}>
-      <g fill="var(--dot)">
-        {bank.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.4" />)}
+      {/* the sun climbs as the village gets closer to its bridge */}
+      <motion.circle cx={W * 0.79} r="40" fill="var(--sun)" initial={false} animate={{ cy: [218, 128, 46][stage] }} transition={{ duration: 1.6, ease }} />
+      <path d={FAR} fill="var(--hill-far)" />
+      <path d={NEAR} fill="var(--hill-near)" />
+      <rect x="-440" y="392" width={W + 880} height={H - 392} fill="var(--river)" />
+      <g fill="none" stroke="white" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="34 62">
+        {[412, 430, 449].map((y, i) => <path key={y} d={`M${250 + i * 31} ${y}H${W - 250}`} style={{ animation: `flow ${5 + i * 1.6}s linear infinite` }} />)}
       </g>
-      <g fill="none" stroke="var(--brand)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="14 10">
-        {[418, 436, 454].map((y, i) => (
-          <path key={y} opacity={0.75 - i * 0.2} d={`M${262 + i * 9} ${y}H${W - 262 - i * 9}`} style={{ animation: `flow ${2.4 + i * 0.7}s linear infinite` }} />
-        ))}
+      {[false, true].map((flip) => (
+        <path key={String(flip)} transform={flip ? `translate(${W} 0) scale(-1 1)` : undefined} fill="var(--bank)" d={`M-440 298H150C196 298 196 330 206 368C214 400 236 420 262 ${H}H-440Z`} />
+      ))}
+      <g>
+        {trees.map(([x, r]) => <g key={x}><rect x={x - 3} y={298 - r * 1.3} width="6" height={r * 1.3} fill="var(--wood)" /><ellipse cx={x} cy={298 - r * 1.75} rx={r} ry={r * 1.12} fill="var(--leaf)" /></g>)}
       </g>
 
       {/* home on one bank, school on the other */}
-      <g fill="var(--background)" stroke="var(--foreground)" strokeWidth="2.5" strokeLinejoin="round">
-        <path d="M24 298V262H78V298Z" /><path d="M14 264L51 236L88 264Z" fill="var(--foreground)" /><path d="M44 298V278H58V298Z" fill="var(--foreground)" />
-        <path d={`M${W - 96} 298V254H${W - 12}V298Z`} /><path d={`M${W - 106} 256L${W - 54} 226L${W - 2} 256Z`} fill="var(--foreground)" />
-        <path d={`M${W - 62} 298V274H${W - 46}V298Z`} fill="var(--foreground)" />
-        <path d={`M${W - 86} 266h14v12h-14zM${W - 36} 266h14v12h-14z`} strokeWidth="2" />
-        <path d={`M${W - 54} 226V186`} />
-      </g>
-      <path d={`M${W - 54} 186h26v8h-26z`} fill="oklch(0.58 0.21 27)" /><path d={`M${W - 54} 194h26v8h-26z`} fill="white" stroke="var(--border)" />
+      <path d="M24 298V262H78V298Z" fill="var(--wall)" /><path d="M12 265L51 234L90 265Z" fill="var(--roof)" /><path d="M44 298V277H58V298Z" fill="var(--wood)" />
+      <path d={`M${W - 96} 298V254H${W - 12}V298Z`} fill="var(--wall)" /><path d={`M${W - 108} 257L${W - 54} 224L${W} 257Z`} fill="var(--roof)" />
+      <path d={`M${W - 62} 298V273H${W - 46}V298Z`} fill="var(--wood)" /><path d={`M${W - 86} 266h14v12h-14zM${W - 36} 266h14v12h-14z`} fill="var(--river)" />
+      <path d={`M${W - 54} 226V184`} stroke="var(--rope)" strokeWidth="2.5" />
+      <path d={`M${W - 54} 184h27v9h-27z`} fill="oklch(0.55 0.2 25)" /><path d={`M${W - 54} 193h27v9h-27z`} fill="white" />
 
-      <g stroke="var(--foreground)" fill="none" strokeLinecap="round">
+      <g stroke="var(--rope)" fill="none" strokeLinecap="round">
         {[T1, T2].map((x) => (
           <motion.path key={x} strokeWidth="7" d={`M${x - 13} 428L${x - 7} ${TOP - 6}M${x + 13} 428L${x + 7} ${TOP - 6}M${x - 9} 130H${x + 9}M${x - 10} 205H${x + 10}`} initial={false} animate={{ pathLength: Math.min(1, cables * 2.2), opacity: cables ? 1 : 0 }} transition={{ duration: 0.3 }} />
         ))}
         <motion.path strokeWidth="3.5" d={line(cableY, 110, W - 110)} initial={false} animate={{ pathLength: cables, opacity: cables ? 1 : 0 }} transition={{ duration: 0.3 }} />
       </g>
-      <g stroke="var(--foreground)" strokeWidth="1.2">
+      <g stroke="var(--rope)" strokeWidth="1.4">
         {Array.from({ length: Math.floor(TOTAL / 3) + 1 }, (_, i) => {
           const x = LEFT + i * 3 * STEP
           return <line key={i} x1={x} x2={x} y1={cableY(x)} y2={deckY(x)} style={{ opacity: cables > (x - 60) / (W - 120) ? 0.55 : 0, transition: "opacity .4s" }} />
@@ -108,7 +111,7 @@ function Scene({ cables, built, given, label }: { cables: number; built: number;
         const partial = part > 0 && i === FUNDED + full
         return (
           <g key={i}>
-            <rect x={x + 1.4} y={y} width={STEP - 2.8} height="9" rx="1.5" fill="none" stroke="var(--dot)" strokeWidth="1.2" />
+            <rect x={x + 1.4} y={y} width={STEP - 2.8} height="9" rx="1.5" fill="white" fillOpacity="0.28" stroke="white" strokeOpacity="0.75" strokeWidth="1" />
             <rect className="plank" data-on={i < built || isNew || partial || undefined} data-new={isNew || partial || undefined} x={x + 1} y={y - 0.5} width={partial ? Math.max(1.5, (STEP - 2) * part) : STEP - 2} height="10" rx="1.5" style={isNew ? { transitionDelay: `${(i - FUNDED) * 35}ms` } : undefined} />
           </g>
         )
@@ -173,15 +176,15 @@ export function Bridge() {
   }
 
   return (
-    <section ref={track} id="jembatan" className={cn("relative border-y bg-background", !still && "h-[420svh]")}>
-      <div className={cn("flex flex-col overflow-hidden pt-8 md:pt-14", still ? "gap-10" : "sticky top-15 h-[calc(100svh-3.75rem)]")}>
+    <section ref={track} id="jembatan" className={cn("relative text-foreground transition-colors duration-[1400ms] [--skin:oklch(0.56_0.08_50)]", view.stage === 0 ? "bg-[var(--dawn)]" : "bg-[var(--sky)]", !still && "h-[420svh]")}>
+      <div className={cn("flex flex-col overflow-hidden pt-8 md:pt-14", still ? "gap-10" : "sticky top-16 h-[calc(100svh-4rem)]")}>
         <div className="shell flex flex-wrap items-start justify-between gap-x-10 gap-y-5">
           <div className="min-w-0 flex-1 basis-80">
-            <ol className="flex gap-4 text-[15px] font-medium">
+            <ol className="flex gap-5 text-base font-bold">
               {t.bridge.stages.map((st, i) => (
-                <li key={st.word} aria-current={i === view.stage ? "step" : undefined} className={cn("relative pb-1.5 transition-colors duration-300", i === view.stage ? "text-foreground" : "text-muted-foreground")}>
+                <li key={st.word} aria-current={i === view.stage ? "step" : undefined} className={cn("relative pb-1.5 transition-opacity duration-300", i === view.stage ? "opacity-100" : "opacity-60")}>
                   {st.word}
-                  {i === view.stage && <motion.span layoutId="stage" className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-brand" transition={{ duration: 0.5, ease }} />}
+                  {i === view.stage && <motion.span layoutId="stage" className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-brand" transition={{ duration: 0.5, ease }} />}
                 </li>
               ))}
             </ol>
@@ -204,12 +207,12 @@ export function Bridge() {
         <div className="relative mt-auto">
           {/* on wide screens the figure hangs inside the curve of the cable */}
           <div className={cn("shell flex justify-between gap-4 tabular-nums", phone ? "items-baseline pb-2" : "absolute inset-x-0 top-[16%] flex-col items-center gap-1")}>
-            <span className={cn("font-semibold", phone ? "text-2xl tracking-tight md:text-4xl" : "text-[clamp(2rem,4vw,4rem)] leading-none tracking-[-0.045em]")}>{aed(Math.round(shown * PLANK))}</span>
-            <span className="text-sm text-muted-foreground md:text-base">{num(Math.floor(shown))} / {num(TOTAL)} {t.bridge.built}</span>
+            <span className={cn("font-extrabold [word-spacing:0.06em]", phone ? "text-2xl tracking-tight md:text-4xl" : "text-[clamp(2rem,4vw,4rem)] leading-none tracking-[-0.045em]")}>{aed(Math.round(shown * PLANK))}</span>
+            <span className="text-sm font-medium md:text-base">{num(Math.floor(shown))} / {num(TOTAL)} {t.bridge.built}</span>
           </div>
           <div dir="ltr" className="overflow-hidden">
             <motion.div className="mx-auto" style={{ width: phone ? "200%" : "min(100%, calc((100svh - 23.5rem) * 2.98))", x: phone ? (still ? "-50%" : pan) : 0 }}>
-              <Scene cables={view.cables} built={view.built} given={given} label={label} />
+              <Scene stage={view.stage} cables={view.cables} built={view.built} given={given} label={label} />
             </motion.div>
           </div>
         </div>

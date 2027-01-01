@@ -4,6 +4,8 @@ import { motion } from "motion/react"
 import { CountUp } from "@/components/kit/impact-stat"
 import { PlankProgress } from "@/components/kit/plank-progress"
 import { Button } from "@/components/ui/button"
+import { Curve } from "@/components/curve"
+import { img } from "@/data/projects"
 import { contrast, Section, token, useCopy, useThemeVersion } from "@/docs/parts"
 
 const principles = [
@@ -28,16 +30,16 @@ export function Principles() {
   )
 }
 
-const core = [["background", "Latar halaman"], ["muted", "Bingkai dan pita"], ["border", "Garis"], ["muted-foreground", "Teks pendukung"], ["foreground", "Teks dan tombol utama"]]
-const status = [["brand", "Berjalan, tautan, titipan baru"], ["planned", "Perencanaan"], ["done", "Selesai, dana terpenuhi"]]
+const core = [["background", "Latar halaman"], ["muted", "Bingkai dan pita"], ["border", "Garis"], ["muted-foreground", "Teks pendukung"], ["foreground", "Teks"]]
+const status = [["brand", "Memberi: tombol donasi dan titipan baru"], ["forest", "Bidang besar: peta dan penutup"], ["planned", "Perencanaan"], ["running", "Berjalan"], ["done", "Selesai, dana terpenuhi"]]
 
 function Swatch({ name, use, tall }: { name: string; use: string; tall?: boolean }) {
   const [done, copy] = useCopy()
   const isText = !["background", "muted", "border"].includes(name)
   const ratio = contrast(token(name), token("background"))
   return (
-    <button type="button" onClick={() => copy(`var(--${name})`)} className="group rounded-2xl border bg-muted p-1 text-start outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-      <span className={`relative block rounded-xl border ${tall ? "h-36" : "h-24"}`} style={{ background: `var(--${name})` }}>
+    <button type="button" onClick={() => copy(`var(--${name})`)} className="group rounded-3xl text-start outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+      <span className={`relative block rounded-3xl border ${tall ? "h-36" : "h-24"}`} style={{ background: `var(--${name})` }}>
         {done && <span className="absolute end-2 top-2 flex items-center gap-1 rounded-md bg-background px-2 py-1 text-xs font-medium"><Check className="size-3" />Tersalin</span>}
       </span>
       <span className="block p-3">
@@ -52,24 +54,24 @@ function Swatch({ name, use, tall }: { name: string; use: string; tall?: boolean
 export function Colour() {
   useThemeVersion()
   return (
-    <Section id="warna" title="Warna hanya untuk keadaan" intro="Antarmukanya netral supaya foto dan status proyek yang berbicara. Klik warna untuk menyalin tokennya. Kontras diukur langsung dari tema yang sedang aktif.">
-      <div className="grid gap-4 sm:grid-cols-3">{status.map(([n, u]) => <Swatch key={n} name={n} use={u} tall />)}</div>
+    <Section id="warna" title="Warna dari tempat proyeknya" intro="Hijau hutan, biru sungai, dan merah seragam SD. Merah hanya dipakai untuk memberi, supaya mata selalu tahu di mana bisa membantu. Klik warna untuk menyalin tokennya. Kontras diukur langsung dari tema yang sedang aktif.">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{status.map(([n, u]) => <Swatch key={n} name={n} use={u} tall />)}</div>
       <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">{core.map(([n, u]) => <Swatch key={n} name={n} use={u} />)}</div>
     </Section>
   )
 }
 
 const type = [
-  ["Tampilan", "text-[clamp(2.25rem,1rem+4.6vw,4.5rem)] leading-[1.04] font-semibold tracking-[-0.045em]", "Amanah Anda sampai", "40 sampai 76px, 600, spasi -0,045em"],
-  ["Judul bagian", "text-[clamp(1.75rem,1.1rem+2.2vw,2.75rem)] leading-tight font-semibold tracking-[-0.035em]", "Setiap donasi menjadi papan", "30 sampai 52px, 600, spasi -0,035em"],
-  ["Pernyataan", "text-2xl leading-snug font-medium tracking-[-0.02em]", "Kami membangun yang paling dasar dulu.", "24 sampai 40px, 500"],
-  ["Isi", "text-base leading-relaxed", "Warga butuh jalan ke sekolah dasar dan layanan kesehatan.", "16 sampai 18px, 400, tinggi baris 1,6"],
-  ["Angka", "text-3xl font-semibold tracking-[-0.03em] tabular-nums", "AED 420.000 / 525.000", "600, angka tabular"],
+  ["Tampilan", "text-[clamp(2.25rem,1rem+4.6vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.045em]", "Bantu mereka", "32 sampai 92px, 800, spasi -0,04em"],
+  ["Judul bagian", "text-[clamp(1.75rem,1.1rem+2.2vw,2.75rem)] leading-tight font-bold tracking-[-0.035em]", "Setiap donasi menjadi papan", "32 sampai 60px, 750, spasi -0,035em"],
+  ["Nama proyek", "text-2xl leading-tight font-bold tracking-tight", "Sumur Wakaf Sumba", "20 sampai 30px, 700"],
+  ["Isi", "text-base leading-relaxed", "Warga butuh jalan ke sekolah dasar dan layanan kesehatan.", "16 sampai 20px, 400, tinggi baris 1,6"],
+  ["Angka", "text-3xl font-bold tracking-tight tabular-nums", "Kurang AED 105.000", "700, angka tabular"],
 ]
 
 export function Typography() {
   return (
-    <Section id="tipografi" title="Satu huruf, lima peran" intro="Geist untuk Latin dan angka, IBM Plex Sans Arabic untuk Arab. Di teks Arab spasi huruf selalu nol, karena hurufnya bersambung.">
+    <Section id="tipografi" title="Satu huruf, lima peran" intro="Plus Jakarta Sans, dirancang di Indonesia, untuk Latin dan angka. IBM Plex Sans Arabic untuk Arab. Di teks Arab spasi huruf selalu nol, karena hurufnya bersambung.">
       <div className="grid gap-9">
         {type.map(([name, cls, sample, spec]) => (
           <div key={name} className="grid items-baseline gap-x-8 gap-y-2 lg:grid-cols-[11rem_minmax(0,1fr)]">
@@ -88,14 +90,14 @@ export function Typography() {
 
 export function Shape() {
   return (
-    <Section id="bentuk" title="Bingkai di dalam bingkai" intro="Satu bentuk dipakai di mana-mana: bingkai luar abu-abu, 4px jarak, lalu bidang putih di dalamnya. Sudut dalam selalu lebih kecil 4px supaya lengkungnya sejajar.">
-      <div className="grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
-        <div className="rounded-[calc(var(--radius)*2+16px)] border bg-muted p-4">
-          <div className="grid h-56 place-items-center rounded-[calc(var(--radius)*2)] border bg-background text-center text-base"><p><strong className="block text-2xl font-semibold tracking-tight">Dalam</strong>sudut luar dikurangi jarak</p></div>
-          <p className="pt-3 text-center text-sm">Luar (diperbesar 4 kali)</p>
+    <Section id="bentuk" title="Lengkung kabel jembatan" intro="Satu bentuk mengikat seluruh situs: lengkung kabel yang menahan beban bersama. Ia menjadi tepi foto utama, batas bidang hijau, dan mangkuk di logo.">
+      <div className="grid items-center gap-8 md:grid-cols-[1.3fr_1fr]">
+        <div className="relative h-72 overflow-hidden rounded-3xl bg-forest">
+          <img src={img("hero")} alt="" loading="lazy" className="size-full object-cover object-[60%_80%]" />
+          <Curve edge="bottom" className="text-background" />
         </div>
         <dl className="text-base">
-          {[["Jarak di dalam komponen", "4, 8, 12, 16px"], ["Jarak antar komponen", "16px"], ["Jarak antar bagian", "112 sampai 144px"], ["Tombol dan isian donasi", "minimal 40px"], ["Bayangan", "hanya untuk dialog"]].map(([k, v]) => (
+          {[["Foto dan kartu", "sudut 24 sampai 32px"], ["Tombol dan isian", "bulat penuh"], ["Jarak di dalam komponen", "4, 8, 12, 16px"], ["Jarak antar komponen", "16px"], ["Jarak antar bagian", "112 sampai 160px"], ["Tombol dan isian donasi", "minimal 44px"], ["Bayangan", "hanya untuk yang melayang"]].map(([k, v]) => (
             <div key={k} className="flex justify-between gap-6 border-b py-3"><dt>{k}</dt><dd className="text-end font-medium tabular-nums">{v}</dd></div>
           ))}
         </dl>
@@ -129,9 +131,9 @@ export function Motion() {
     <Section id="gerak" title="Gerak menjelaskan akibat" intro="Kurva cubic-bezier(0.16, 1, 0.3, 1) untuk hampir semuanya: cepat di awal, tenang di akhir. Bila perangkat meminta gerak dikurangi, isinya tetap dan perjalanannya hilang.">
       <div className="grid gap-4 md:grid-cols-3">
         {moves.map(([name, spec, use], i) => (
-          <div key={name} className="flex flex-col rounded-2xl border bg-muted p-1">
-            <div className="grid h-40 place-items-center overflow-hidden rounded-xl border bg-background px-5">{demos[i]}</div>
-            <div className="flex flex-1 flex-col p-4">
+          <div key={name} className="flex flex-col">
+            <div className="grid h-44 place-items-center overflow-hidden rounded-3xl bg-muted px-5">{demos[i]}</div>
+            <div className="flex flex-1 flex-col pt-4">
               <div className="flex items-center justify-between gap-2"><h3 className="text-lg font-semibold tracking-tight">{name}</h3><Button size="icon-sm" variant="outline" aria-label={`Putar gerak ${name}`} onClick={() => play(i)}><Play className="size-3.5" /></Button></div>
               <p className="mt-1 text-base">{use}</p>
               <p className="mt-auto pt-3 text-sm text-muted-foreground">{spec}</p>

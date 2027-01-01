@@ -81,7 +81,7 @@ export function DotMap({ pins, selected: selectedId, shown, onSelect }: Props) {
     let base = ""
     let brand = ""
     const paint = () => {
-      const s = getComputedStyle(document.documentElement)
+      const s = getComputedStyle(el)
       base = s.getPropertyValue("--dot")
       brand = s.getPropertyValue("--brand")
     }

@@ -10,10 +10,10 @@ const css = fs.readFileSync(path.join(root, "src/index.css"), "utf8")
 const vars = (selector) => {
   const block = css.match(new RegExp(`\\n${selector} \\{([^}]*)\\}`))[1]
   const all = Object.fromEntries([...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]))
-  return Object.fromEntries(["brand", "done", "planned", "dot"].map((k) => [k, all[k]]))
+  return Object.fromEntries(["brand", "running", "done", "planned", "dot"].map((k) => [k, all[k]]))
 }
 
-const theme = { name: "philanthropy-theme", type: "registry:theme", title: "Philanthropy theme", description: "Status and brand colours for donation interfaces.", dependencies: [], cssVars: { theme: { "color-brand": "var(--brand)", "color-done": "var(--done)", "color-planned": "var(--planned)" }, light: vars(":root"), dark: vars("\\.dark") } }
+const theme = { name: "philanthropy-theme", type: "registry:theme", title: "Philanthropy theme", description: "Status and brand colours for donation interfaces.", dependencies: [], cssVars: { theme: { "color-brand": "var(--brand)", "color-running": "var(--running)", "color-done": "var(--done)", "color-planned": "var(--planned)" }, light: vars(":root"), dark: vars("\\.dark") } }
 
 const item = (name, title, description, { uses = [], ui = [], deps = [], extra = [], css: more } = {}) => ({
   name, title, description,

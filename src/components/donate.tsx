@@ -13,7 +13,7 @@ type Open = (projectId?: string, amount?: number) => void
 const Ctx = createContext<Open>(() => {})
 export const useDonate = () => useContext(Ctx)
 
-const presets = [500, 1000, 5000, 25000]
+const presets = [100, 500, 1000, 5000]
 
 export function DonateProvider({ children }: { children: ReactNode }) {
   const { t, lang, num, aed } = useI18n()
@@ -59,9 +59,9 @@ export function DonateProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={show}>
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[92svh] gap-5 overflow-y-auto rounded-2xl sm:max-w-md" closeLabel={t.dialog.close}>
+        <DialogContent className="max-h-[92svh] gap-5 overflow-y-auto rounded-[2rem] border-0 p-6 md:p-7 sm:max-w-md" closeLabel={t.dialog.close}>
           <DialogHeader className="text-start sm:text-start">
-            <DialogTitle className="text-xl tracking-tight">{t.dialog.title}</DialogTitle>
+            <DialogTitle className="text-2xl font-bold tracking-tight">{t.dialog.title}</DialogTitle>
             <DialogDescription>{t.dialog.sub}</DialogDescription>
           </DialogHeader>
 
@@ -71,7 +71,7 @@ export function DonateProvider({ children }: { children: ReactNode }) {
               id="donate-project"
               value={id}
               onChange={(e) => setId(e.target.value)}
-              className="h-10 w-full rounded-md border bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm"
+              className="h-11 w-full rounded-full border bg-background px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm"
             >
               {openProjects.map((p) => (
                 <option key={p.id} value={p.id}>{p.title[lang]}</option>
@@ -84,7 +84,7 @@ export function DonateProvider({ children }: { children: ReactNode }) {
             <AmountPicker id="donate-amount" inputLabel={t.bridge.custom} presets={presets} value={give} onChange={setAmount} max={gap} format={num} />
           </div>
 
-          <div className="grid gap-3 rounded-xl border bg-muted p-4 text-sm">
+          <div className="grid gap-3 rounded-2xl bg-muted p-4 text-sm">
             <div className="flex justify-between gap-4">
               <span>{t.dialog.after}</span>
               <strong className="font-semibold tabular-nums">{num(now + extra, 2)}%</strong>

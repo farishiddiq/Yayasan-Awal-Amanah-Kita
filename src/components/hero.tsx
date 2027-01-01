@@ -1,116 +1,92 @@
-import { useEffect, useRef, useState } from "react"
-import { ArrowDown, ArrowRight } from "lucide-react"
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react"
+import { useRef, useState } from "react"
+import { ArrowRight } from "lucide-react"
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
+import { Curve } from "@/components/curve"
 import { useDonate } from "@/components/donate"
-import { Explorer } from "@/components/explorer"
+import { AmountPicker } from "@/components/kit/amount-picker"
 import { Button } from "@/components/ui/button"
 import { fill } from "@/data/copy"
-import { thumb, totals } from "@/data/projects"
+import { byNeed, img, openProjects } from "@/data/projects"
 import { useI18n } from "@/lib/i18n"
 import { ease } from "@/lib/motion"
 
-const shots = ["hero", "sumur-sumba", "hijau", "kesejahteraan", "jembatan-hutan"]
-
-/* A small window in the headline that keeps changing place. */
-function Window() {
-  const still = useReducedMotion()
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (still) return
-    const timer = setInterval(() => setI((n) => (n + 1) % shots.length), 2600)
-    return () => clearInterval(timer)
-  }, [still])
+/* Giving is the first thing anyone can do here, without scrolling or opening anything. */
+function Give() {
+  const { t, lang, num, aed } = useI18n()
+  const donate = useDonate()
+  const [id, setId] = useState(openProjects[0].id)
+  const [amount, setAmount] = useState(500)
+  const project = openProjects.find((p) => p.id === id)!
+  const gap = project.target - project.raised
+  const give = Math.min(amount, gap)
   return (
-    <motion.span
-      aria-hidden
-      className="relative mx-[0.12em] inline-block h-[0.78em] overflow-hidden rounded-full bg-muted align-[-0.08em]"
-      initial={{ width: still ? "1.7em" : "0em" }}
-      animate={{ width: "1.7em" }}
-      transition={{ duration: 1, ease, delay: 0.55 }}
+    <form
+      aria-label={t.give.title}
+      onSubmit={(e) => { e.preventDefault(); donate(id, give) }}
+      className="grid items-end gap-x-6 gap-y-4 rounded-[2rem] bg-card p-5 shadow-[0_24px_60px_-24px_oklch(0.2_0.05_160/0.45)] md:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.5fr)_auto]"
     >
-      <AnimatePresence initial={false}>
-        <motion.img
-          key={shots[i]}
-          src={thumb(shots[i])}
-          alt=""
-          className="absolute inset-0 size-full object-cover"
-          initial={{ y: "100%", scale: 1.3 }}
-          animate={{ y: 0, scale: 1 }}
-          exit={{ y: "-60%" }}
-          transition={{ duration: 0.9, ease }}
-        />
-      </AnimatePresence>
-    </motion.span>
+      <div className="min-w-0">
+        <label htmlFor="give-project" className="text-sm text-muted-foreground">{t.give.project}</label>
+        <select id="give-project" value={id} onChange={(e) => setId(e.target.value)} className="-ms-1 mt-0.5 block h-9 w-full cursor-pointer truncate rounded-md bg-card text-lg font-bold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+          {byNeed.filter((p) => p.raised < p.target).map((p) => <option key={p.id} value={p.id}>{p.title[lang]}</option>)}
+        </select>
+        <p aria-live="polite" className="mt-0.5 text-[15px] font-medium text-brand tabular-nums">{fill(t.give.gap, { amount: aed(gap) })}</p>
+      </div>
+      <div className="lg:[&>div]:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <AmountPicker id="give-amount" presets={[100, 500, 1000, 5000]} value={give} onChange={setAmount} max={gap} inputLabel={t.bridge.custom} format={num} />
+      </div>
+      <Button type="submit" size="lg" disabled={!give} className="group h-12 px-7 text-base active:scale-[0.97] lg:h-11">
+        {t.donate}
+        <ArrowRight className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+      </Button>
+    </form>
   )
-}
-
-function Words({ text, from }: { text: string; from: number }) {
-  return text.split(" ").map((w, i) => (
-    <span key={`${w}${i}`}>
-      <motion.span
-        className="inline-block"
-        initial={{ opacity: 0, y: "0.45em", filter: "blur(10px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.9, ease, delay: 0.1 + (from + i) * 0.07 }}
-      >
-        {w}
-      </motion.span>{" "}
-    </span>
-  ))
 }
 
 export function Hero() {
   const { t, lang } = useI18n()
-  const donate = useDonate()
   const still = useReducedMotion()
-  const frame = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "start 0.25"] })
-  const rotateX = useTransform(scrollYProgress, [0, 1], [still ? 0 : 16, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [still ? 1 : 0.94, 1])
-  const [a, b, c] = t.hero.title
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
+  const y = useTransform(scrollYProgress, [0, 1], still ? ["0%", "0%"] : ["0%", "14%"])
 
   return (
-    <section id="top" className="relative overflow-x-clip">
-      <div aria-hidden className="dotgrid absolute inset-x-0 top-0 h-72 [mask-image:linear-gradient(#000,transparent)]" />
-      <div className="shell relative flex flex-col items-center pt-14 text-center md:pt-20">
-        <motion.a
-          href="#peta"
-          className="group flex items-center gap-2 rounded-full border bg-background py-1.5 ps-4 pe-1.5 text-sm font-medium"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease }}
-        >
-          {fill(t.hero.badge, { n: totals.projects, p: totals.provinces })}
-          <span className="grid size-6 place-items-center rounded-full bg-muted transition-transform duration-300 group-hover:translate-y-0.5"><ArrowDown className="size-3.5" /></span>
-        </motion.a>
-
-        <h1 key={lang} className="mt-6 max-w-5xl text-[clamp(2.5rem,1.1rem+5.2vw,4.75rem)] leading-[1.04] font-semibold tracking-[-0.045em]">
-          <Words text={a} from={0} />
-          <br className="hidden md:block" />
-          <Words text={b} from={a.split(" ").length} />
-          <Window />{" "}
-          <Words text={c} from={a.split(" ").length + 2} />
-        </h1>
-
-        <motion.p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.5 }}>
-          {t.hero.sub}
-        </motion.p>
-        <motion.div className="mt-8 flex flex-wrap justify-center gap-2.5" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.62 }}>
-          <Button size="lg" className="group h-11 px-4 text-[15px] sm:px-5 active:scale-[0.97]" onClick={() => donate()}>
-            {t.donate}
-            <ArrowRight className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
-          </Button>
-          <Button asChild size="lg" variant="outline" className="h-11 px-4 text-[15px] sm:px-5 active:scale-[0.97]"><a href="#jembatan">{t.hero.cta2}</a></Button>
+    <section ref={ref} id="top" className="relative">
+      <div className="relative h-[67svh] min-h-[30rem] overflow-hidden bg-forest lg:h-[calc(100svh-4.5rem)] lg:min-h-[38rem]">
+        <motion.div className="absolute inset-0 rtl:-scale-x-100" style={{ y }}>
+          <picture>
+            <source media="(max-width: 639px)" srcSet={img("hero-hp")} />
+            <motion.img
+              src={img("hero")}
+              alt=""
+              fetchPriority="high"
+              className="size-full object-cover object-bottom lg:object-[60%_100%]"
+              initial={{ scale: still ? 1 : 1.14 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 3.2, ease }}
+              style={{ transformOrigin: "68% 75%" }}
+            />
+          </picture>
         </motion.div>
+        <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/25 to-black/10 lg:bg-linear-to-r lg:from-black/75 lg:via-black/30 lg:to-black/5 lg:rtl:bg-linear-to-l" />
+        <div className="absolute inset-x-0 top-0 hidden h-32 bg-linear-to-b from-black/45 to-transparent lg:block" />
+        <div className="shell relative flex h-full flex-col pt-28 text-white lg:justify-center lg:pt-0 lg:pb-16">
+          <h1 key={lang} className="text-[clamp(2rem,1.02rem+5vw,5.75rem)] leading-[1.04] font-extrabold tracking-[-0.04em] lg:max-w-[11em]">
+            {t.hero.title.split(" ").map((w, i) => (
+              <span key={i}>
+                <span className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-bottom">
+                  <motion.span className="inline-block" initial={{ y: still ? 0 : "115%" }} animate={{ y: 0 }} transition={{ duration: 1, ease, delay: 0.25 + i * 0.07 }}>{w}</motion.span>
+                </span>{" "}
+              </span>
+            ))}
+          </h1>
+          <motion.p className="mt-4 max-w-md text-lg leading-relaxed md:mt-6 md:text-xl" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.75 }}>{t.hero.sub}</motion.p>
+        </div>
+        <Curve edge="bottom" className="text-background" />
       </div>
-
-      <div ref={frame} id="peta" className="shell relative mt-14 [perspective:1400px] md:mt-16">
-        <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.5 }}>
-          <motion.div style={{ rotateX, scale, transformOrigin: "50% 0%" }}>
-            <Explorer />
-          </motion.div>
-        </motion.div>
-      </div>
+      <motion.div className="shell relative -mt-16 lg:-mt-24" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.85 }}>
+        <Give />
+      </motion.div>
     </section>
   )
 }

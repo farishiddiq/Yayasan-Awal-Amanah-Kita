@@ -1,12 +1,12 @@
 import { MotionConfig } from "motion/react"
 import { Bridge } from "@/components/bridge"
+import { Faq, FinalCta, Footer, Trust, Verse } from "@/components/closing"
 import { DonateProvider } from "@/components/donate"
-import { Faq, FinalCta, Footer, Trust } from "@/components/closing"
+import { Explorer } from "@/components/explorer"
 import { Hero } from "@/components/hero"
 import { Nav } from "@/components/nav"
-import { Programs } from "@/components/programs"
+import { Needs } from "@/components/needs"
 import { Projects } from "@/components/projects"
-import { Statement } from "@/components/statement"
 import { I18nProvider } from "@/lib/i18n"
 
 export default function App() {
@@ -17,10 +17,11 @@ export default function App() {
           <Nav />
           <main>
             <Hero />
-            <Statement />
+            <Needs />
             <Bridge />
-            <Programs />
             <Projects />
+            <Explorer />
+            <Verse />
             <Trust />
             <Faq />
             <FinalCta />

@@ -7,16 +7,17 @@
     <meta name="description" content="Bersama para donatur, kami membangun jembatan, listrik, sumur, dan klinik di desa yang paling sulit dijangkau di Indonesia." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Yayasan Awal Amanah Kita" />
-    <meta property="og:description" content="Amanah Anda sampai ke pelosok Indonesia." />
+    <meta property="og:description" content="Bantu mereka sampai ke seberang. Kami membangun jembatan, sumur, listrik, dan klinik di desa terpencil Indonesia." />
     <meta property="og:image" content="https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/og.jpg" />
     <meta property="og:url" content="https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <link rel="preload" as="image" href="%BASE_URL%img/kecil/hero.webp" />
+    <link rel="preload" as="image" href="%BASE_URL%img/hero-hp.webp" media="(max-width: 639px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="%BASE_URL%img/hero.webp" media="(min-width: 640px)" fetchpriority="high" />
     <script>
       try {
         var t = localStorage.getItem("theme")
-        if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark")
+        if (t === "dark") document.documentElement.classList.add("dark")
       } catch (e) {}
     </script>
   </head>

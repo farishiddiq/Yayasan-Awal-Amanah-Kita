@@ -38,3 +38,6 @@ export const byProgram = (program: Program) => {
   return { count: list.length, raised: sum(list, "raised") }
 }
 export const thumb = (name: string) => img(`kecil/${name}`)
+
+/* Nearest to its goal first, because that is where a gift changes the most. Finished work follows. */
+export const byNeed = [...projects].sort((a, b) => Number(a.raised >= a.target) - Number(b.raised >= b.target) || b.raised / b.target - a.raised / a.target)

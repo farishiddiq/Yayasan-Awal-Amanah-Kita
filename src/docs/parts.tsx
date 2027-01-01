@@ -58,7 +58,7 @@ export function Doc({ id, title, when, code, children, wide }: { id: string; tit
     <article id={id} className="lg:scroll-mt-6">
       <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{title}</h3>
       <p className="mt-1.5 max-w-2xl text-base leading-relaxed">{when}</p>
-      <div className="mt-5 rounded-2xl border bg-muted p-1">
+      <div className="mt-5 rounded-3xl bg-muted p-1.5">
         <div className="flex items-center justify-between gap-2 p-1">
           <Segmented id={`tab-${id}`} label={`Tampilan ${title}`} value={tab} options={[["view", "Tampilan"], ["code", "Kode"]]} onChange={setTab} />
           {tab === "view" ? (
@@ -67,7 +67,7 @@ export function Doc({ id, title, when, code, children, wide }: { id: string; tit
             <CopyButton text={code} label={`Salin kode ${title}`} />
           )}
         </div>
-        <div className="overflow-hidden rounded-xl border bg-background">
+        <div className="overflow-hidden rounded-[1.25rem] bg-background">
           {tab === "view" ? (
             <div dir={rtl ? "rtl" : "ltr"} className="grid min-h-56 grid-cols-[minmax(0,1fr)] place-items-center px-4 py-10 md:px-10">
               <div className={cn("w-full", !wide && "max-w-sm")}>{children}</div>

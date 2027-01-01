@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 
 export type FundingStatus = "planned" | "running" | "done"
-export const statusColor: Record<FundingStatus, string> = { planned: "var(--planned)", running: "var(--brand)", done: "var(--done)" }
+export const statusColor: Record<FundingStatus, string> = { planned: "var(--planned)", running: "var(--running)", done: "var(--done)" }
 
 /* The dot carries the colour, the word carries the meaning: never one without the other. */
 export function StatusBadge({ status, children }: { status: FundingStatus; children: ReactNode }) {

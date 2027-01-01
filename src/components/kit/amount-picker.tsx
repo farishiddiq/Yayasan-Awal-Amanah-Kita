@@ -16,7 +16,7 @@ export interface AmountPickerProps {
 export function AmountPicker({ id, value, onChange, presets, max, currency = "AED", inputLabel, format = (n) => n.toLocaleString("id-ID"), inputClassName }: AmountPickerProps) {
   return (
     <div className="grid gap-2">
-      <div className="grid grid-cols-4 gap-1.5">
+      <div className="grid grid-cols-4 gap-2">
         {presets.map((n) => (
           <button
             key={n}
@@ -24,7 +24,7 @@ export function AmountPicker({ id, value, onChange, presets, max, currency = "AE
             aria-pressed={value === n}
             onClick={() => onChange(Math.min(max, n))}
             className={cn(
-              "h-10 rounded-md border text-sm font-medium tabular-nums transition-[background,color,border-color,transform] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95",
+              "h-11 rounded-full border text-sm font-semibold tabular-nums transition-[background,color,border-color,transform] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95",
               value === n ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-accent"
             )}
           >
@@ -32,7 +32,7 @@ export function AmountPicker({ id, value, onChange, presets, max, currency = "AE
           </button>
         ))}
       </div>
-      <div className={cn("flex h-10 items-center rounded-md border bg-background ps-3 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50", inputClassName)}>
+      <div className={cn("flex h-11 items-center rounded-full border bg-background ps-4 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50", inputClassName)}>
         <span aria-hidden className="text-sm text-muted-foreground">{currency}</span>
         <label htmlFor={id} className="sr-only">{inputLabel}</label>
         <input

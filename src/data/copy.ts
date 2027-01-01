@@ -1,18 +1,23 @@
 export type Lang = "id" | "en" | "ar"
 
 const id = {
-  nav: { map: "Peta", bridge: "Jembatan", programs: "Program", projects: "Proyek", faq: "FAQ", menu: "Menu", theme: "Ganti tema", lang: "Bahasa" },
+  nav: { projects: "Proyek", bridge: "Jembatan", map: "Peta", about: "Tentang", faq: "FAQ", menu: "Menu", theme: "Ganti tema", lang: "Bahasa" },
   donate: "Donasi sekarang",
-  hero: {
-    badge: "{n} proyek di {p} provinsi",
-    title: ["Amanah Anda sampai", "ke", "pelosok Indonesia"],
-    sub: "Bersama para donatur, kami membangun jembatan, listrik, sumur, dan klinik di desa yang paling sulit dijangkau.",
-    cta2: "Lihat jembatannya",
+  hero: { title: "Bantu mereka sampai ke seberang", sub: "Bersama Anda, kami membangun jembatan, sumur, listrik, dan klinik di desa-desa terpencil Indonesia." },
+  give: { title: "Titipkan donasi", project: "Untuk proyek", gap: "Kurang {amount}" },
+  needs: {
+    title: "Yang paling dasar belum sampai ke semua desa",
+    items: [
+      { title: "Jalan ke sekolah", body: "Jembatan Lembah Harapan akan menghubungkan desa terpencil dengan sekolah dasar dan layanan kesehatan." },
+      { title: "Air bersih", body: "Sumur wakaf sedalam 100 meter mengalir untuk ratusan keluarga di Sumba Timur yang kering." },
+      { title: "Listrik", body: "Tenaga surya mandiri menerangi 120 rumah tangga di Desa Suka Maju, Nusa Tenggara Barat." },
+      { title: "Tempat berobat", body: "Klinik gratis dengan dokter siaga 24 jam sedang dibangun di pesisir Deli, Sumatera Utara." },
+    ],
   },
+  verse: { text: "Dan apa saja yang kamu infakkan, maka Allah akan menggantinya. Dan Dialah Pemberi rezeki yang sebaik-baiknya.", ref: "QS. Saba 34:39, bagian akhir ayat" },
   status: { all: "Semua", running: "Berjalan", planned: "Perencanaan", done: "Selesai" },
-  map: { label: "Peta proyek", raised: "Terkumpul", target: "Kebutuhan", fund: "Danai proyek ini", view: "Lihat detail", prev: "Proyek sebelumnya", next: "Proyek berikutnya" },
-  statement: "Yayasan Awal Amanah Kita meningkatkan kualitas hidup masyarakat di daerah terpencil. Kami membangun yang paling dasar dulu: jalan ke sekolah, air bersih, listrik, dan tempat berobat.",
-  stats: { projects: "proyek tercatat", done: "proyek selesai", provinces: "provinsi dijangkau", raised: "dana terkumpul" },
+  map: { title: "Dari Aceh sampai Papua", label: "Peta proyek", raised: "Terkumpul", target: "Kebutuhan", fund: "Danai proyek ini", view: "Lihat detail", prev: "Proyek sebelumnya", next: "Proyek berikutnya" },
+  stats: { projects: "proyek", done: "sudah selesai", provinces: "provinsi", raised: "dana terkumpul" },
   bridge: {
     scene: "Ilustrasi jembatan gantung: {a} dari {b} papan sudah terdanai",
     stages: [
@@ -26,16 +31,10 @@ const id = {
     complete: "Jembatannya tersambung. Mereka sampai di sekolah.",
     go: "Lanjut dengan {amount}",
   },
-  programs: {
-    title: "Tiga program, satu tujuan",
-    sub: "Akses dasar, kesejahteraan keluarga, dan alam yang terjaga.",
-    unit: "proyek",
-    infrastructure: { title: "Infrastruktur", body: "Membuka akses, mobilitas, dan layanan dasar bagi desa yang terisolir.", tags: ["Jembatan gantung", "Listrik surya", "Sumur bersih", "Jalan desa", "Klinik", "Rumah layak"] },
-    welfare: { title: "Kesejahteraan", body: "Bantuan pendidikan dan nutrisi untuk anak yatim dan dhuafa." },
-    green: { title: "Komunitas hijau", body: "Menanam kembali hutan dan bakau, serta menguatkan petani lokal." },
-  },
-  projects: { title: "Lihat proyeknya satu per satu", sub: "Setiap proyek punya target, dana terkumpul, dan status yang terbuka.", all: "Semua program", more: "Tampilkan semua {n} proyek", less: "Tampilkan lebih sedikit", funded: "Dana terpenuhi" },
+  programs: { label: "Tiga program, satu tujuan", infrastructure: "Infrastruktur", welfare: "Kesejahteraan", green: "Komunitas hijau" },
+  projects: { title: "Mereka masih menunggu", sub: "Proyek yang paling dekat dengan targetnya kami taruh paling depan.", all: "Semua program", more: "Tampilkan semua {n} proyek", less: "Tampilkan lebih sedikit", funded: "Dana terpenuhi" },
   trust: {
+    about: "Yayasan Awal Amanah Kita adalah organisasi nirlaba yang bekerja untuk meningkatkan kualitas hidup masyarakat di daerah terpencil Indonesia.",
     title: "Amanah itu cara kerja kami",
     items: [
       { title: "Transparan", body: "Setiap donasi digunakan sesuai tujuan program dan dapat dipertanggungjawabkan." },
@@ -60,18 +59,23 @@ const id = {
 export type Copy = typeof id
 
 const en: Copy = {
-  nav: { map: "Map", bridge: "Bridge", programs: "Programs", projects: "Projects", faq: "FAQ", menu: "Menu", theme: "Switch theme", lang: "Language" },
+  nav: { projects: "Projects", bridge: "Bridge", map: "Map", about: "About", faq: "FAQ", menu: "Menu", theme: "Switch theme", lang: "Language" },
   donate: "Donate now",
-  hero: {
-    badge: "{n} projects in {p} provinces",
-    title: ["Your trust reaches", "the", "far side of Indonesia"],
-    sub: "With our donors, we build bridges, power, wells and clinics in the villages that are hardest to reach.",
-    cta2: "See the bridge",
+  hero: { title: "Help them get across", sub: "With you, we build bridges, wells, power and clinics in Indonesia's most remote villages." },
+  give: { title: "Make a donation", project: "For this project", gap: "{amount} to go" },
+  needs: {
+    title: "The basics have not reached every village",
+    items: [
+      { title: "A way to school", body: "The Lembah Harapan bridge will connect a remote village to its primary school and health care." },
+      { title: "Clean water", body: "A 100 metre waqf well now serves hundreds of families in dry East Sumba." },
+      { title: "Electricity", body: "Independent solar power lights 120 homes in Suka Maju, West Nusa Tenggara." },
+      { title: "Somewhere to heal", body: "A free clinic with doctors on call day and night is being built on the Deli coast, North Sumatra." },
+    ],
   },
+  verse: { text: "And whatever you spend, He will replace it. And He is the best of providers.", ref: "Quran 34:39, end of the verse" },
   status: { all: "All", running: "In progress", planned: "Planned", done: "Completed" },
-  map: { label: "Project map", raised: "Raised", target: "Needed", fund: "Fund this project", view: "View details", prev: "Previous project", next: "Next project" },
-  statement: "Yayasan Awal Amanah Kita improves life in Indonesia's remote communities. We build the basics first: a way to school, clean water, electricity and somewhere to see a doctor.",
-  stats: { projects: "projects on record", done: "projects completed", provinces: "provinces reached", raised: "raised so far" },
+  map: { title: "From Aceh to Papua", label: "Project map", raised: "Raised", target: "Needed", fund: "Fund this project", view: "View details", prev: "Previous project", next: "Next project" },
+  stats: { projects: "projects", done: "completed", provinces: "provinces", raised: "raised so far" },
   bridge: {
     scene: "Illustration of a suspension bridge: {a} of {b} planks funded",
     stages: [
@@ -85,16 +89,10 @@ const en: Copy = {
     complete: "The bridge is joined. They made it to school.",
     go: "Continue with {amount}",
   },
-  programs: {
-    title: "Three programs, one purpose",
-    sub: "Basic access, family welfare and a landscape that lasts.",
-    unit: "projects",
-    infrastructure: { title: "Infrastructure", body: "Opening up access, mobility and basic services for isolated villages.", tags: ["Suspension bridges", "Solar power", "Clean wells", "Village roads", "Clinics", "Decent homes"] },
-    welfare: { title: "Welfare", body: "Education and nutrition support for orphans and families in need." },
-    green: { title: "Green community", body: "Replanting forest and mangrove, and backing local farmers." },
-  },
-  projects: { title: "See every project up close", sub: "Each one shows its target, the money raised and where it stands.", all: "All programs", more: "Show all {n} projects", less: "Show fewer", funded: "Fully funded" },
+  programs: { label: "Three programs, one purpose", infrastructure: "Infrastructure", welfare: "Welfare", green: "Green community" },
+  projects: { title: "They are still waiting", sub: "The projects closest to their goal come first.", all: "All programs", more: "Show all {n} projects", less: "Show fewer", funded: "Fully funded" },
   trust: {
+    about: "Yayasan Awal Amanah Kita is a non-profit working to improve life in Indonesia's remote communities.",
     title: "Trust is how we work",
     items: [
       { title: "Transparent", body: "Every donation is used for its program's purpose and accounted for." },
@@ -117,18 +115,23 @@ const en: Copy = {
 }
 
 const ar: Copy = {
-  nav: { map: "الخريطة", bridge: "الجسر", programs: "البرامج", projects: "المشاريع", faq: "الأسئلة", menu: "القائمة", theme: "تغيير المظهر", lang: "اللغة" },
+  nav: { projects: "المشاريع", bridge: "الجسر", map: "الخريطة", about: "من نحن", faq: "الأسئلة", menu: "القائمة", theme: "تغيير المظهر", lang: "اللغة" },
   donate: "تبرع الآن",
-  hero: {
-    badge: "{n} مشروعًا في {p} مقاطعة",
-    title: ["أمانتكم تصل", "إلى", "أقاصي إندونيسيا"],
-    sub: "مع المتبرعين، نبني الجسور وشبكات الكهرباء والآبار والعيادات في القرى التي يصعب الوصول إليها.",
-    cta2: "شاهد الجسر",
+  hero: { title: "ساعدهم على العبور", sub: "معكم نبني الجسور والآبار وشبكات الكهرباء والعيادات في أبعد قرى إندونيسيا." },
+  give: { title: "قدّم تبرعك", project: "لمشروع", gap: "المتبقي {amount}" },
+  needs: {
+    title: "الأساسيات لم تصل بعد إلى كل قرية",
+    items: [
+      { title: "طريق إلى المدرسة", body: "سيربط جسر ليمباه هارابان قرية نائية بالمدرسة الابتدائية والخدمات الصحية." },
+      { title: "مياه نظيفة", body: "بئر وقف بعمق 100 متر تخدم مئات العائلات في شرق سومبا الجافة." },
+      { title: "كهرباء", body: "طاقة شمسية مستقلة تنير 120 منزلًا في قرية سوكا ماجو، نوسا تينجارا الغربية." },
+      { title: "مكان للعلاج", body: "عيادة مجانية بأطباء مناوبين على مدار الساعة قيد البناء على ساحل ديلي، سومطرة الشمالية." },
+    ],
   },
+  verse: { text: "", ref: "سورة سبأ، من الآية 39" },
   status: { all: "الكل", running: "جارٍ", planned: "تخطيط", done: "مكتمل" },
-  map: { label: "خريطة المشاريع", raised: "تم جمعه", target: "المطلوب", fund: "ادعم هذا المشروع", view: "عرض التفاصيل", prev: "المشروع السابق", next: "المشروع التالي" },
-  statement: "تعمل مؤسسة Awal Amanah Kita على تحسين جودة حياة المجتمعات في المناطق النائية. نبدأ بالأساسيات: طريق إلى المدرسة، ومياه نظيفة، وكهرباء، ومكان للعلاج.",
-  stats: { projects: "مشروعًا مسجلًا", done: "مشاريع مكتملة", provinces: "مقاطعة وصلنا إليها", raised: "تم جمعه حتى الآن" },
+  map: { title: "من آتشيه إلى بابوا", label: "خريطة المشاريع", raised: "تم جمعه", target: "المطلوب", fund: "ادعم هذا المشروع", view: "عرض التفاصيل", prev: "المشروع السابق", next: "المشروع التالي" },
+  stats: { projects: "مشروعًا", done: "مكتملة", provinces: "مقاطعة", raised: "تم جمعه حتى الآن" },
   bridge: {
     scene: "رسم لجسر معلق: تم تمويل {a} من أصل {b} لوحًا",
     stages: [
@@ -142,16 +145,10 @@ const ar: Copy = {
     complete: "اكتمل الجسر، ووصلوا إلى المدرسة.",
     go: "المتابعة بمبلغ {amount}",
   },
-  programs: {
-    title: "ثلاثة برامج وهدف واحد",
-    sub: "وصول أساسي، ورعاية للأسر، وبيئة مستدامة.",
-    unit: "مشاريع",
-    infrastructure: { title: "البنية التحتية", body: "نفتح طرق الوصول والتنقل والخدمات الأساسية للقرى المعزولة.", tags: ["جسور معلقة", "طاقة شمسية", "آبار نظيفة", "طرق القرى", "عيادات", "مساكن لائقة"] },
-    welfare: { title: "الرفاهية المجتمعية", body: "دعم التعليم والتغذية للأيتام والأسر المحتاجة." },
-    green: { title: "المجتمع الأخضر", body: "إعادة زراعة الغابات وأشجار القرم ودعم المزارعين المحليين." },
-  },
-  projects: { title: "تعرّف على كل مشروع", sub: "لكل مشروع هدفه وما تم جمعه وحالته بوضوح.", all: "كل البرامج", more: "عرض كل المشاريع ({n})", less: "عرض أقل", funded: "اكتمل التمويل" },
+  programs: { label: "ثلاثة برامج وهدف واحد", infrastructure: "البنية التحتية", welfare: "الرفاهية المجتمعية", green: "المجتمع الأخضر" },
+  projects: { title: "ما زالوا ينتظرون", sub: "نضع المشاريع الأقرب إلى هدفها في المقدمة.", all: "كل البرامج", more: "عرض كل المشاريع ({n})", less: "عرض أقل", funded: "اكتمل التمويل" },
   trust: {
+    about: "Yayasan Awal Amanah Kita منظمة غير ربحية تعمل على تحسين جودة حياة المجتمعات في المناطق النائية في إندونيسيا.",
     title: "الأمانة هي طريقتنا في العمل",
     items: [
       { title: "الشفافية", body: "يُستخدم كل تبرع وفقًا لأهداف البرنامج ويخضع للمساءلة." },
