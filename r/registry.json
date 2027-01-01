@@ -1,0 +1,248 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "philanthropy",
+  "homepage": "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/design-system/",
+  "items": [
+    {
+      "name": "philanthropy-theme",
+      "type": "registry:theme",
+      "title": "Philanthropy theme",
+      "description": "Status and brand colours for donation interfaces.",
+      "dependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-brand": "var(--brand)",
+          "color-running": "var(--running)",
+          "color-done": "var(--done)",
+          "color-planned": "var(--planned)"
+        },
+        "light": {
+          "brand": "oklch(0.52 0.19 25)",
+          "running": "oklch(0.5 0.11 235)",
+          "done": "oklch(0.5 0.12 152)",
+          "planned": "oklch(0.55 0.12 65)",
+          "dot": "oklch(0.79 0.045 152)"
+        },
+        "dark": {
+          "brand": "oklch(0.7 0.16 27)",
+          "running": "oklch(0.75 0.1 230)",
+          "done": "oklch(0.77 0.13 155)",
+          "planned": "oklch(0.81 0.12 75)",
+          "dot": "oklch(0.45 0.045 160)"
+        }
+      }
+    },
+    {
+      "name": "status-badge",
+      "title": "Status badge",
+      "description": "Where a project stands: planned, running or done.",
+      "type": "registry:component",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/status-badge.tsx",
+          "type": "registry:component",
+          "target": "components/kit/status-badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "funding-bar",
+      "title": "Funding bar",
+      "description": "Raised, pledged and needed in one line.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json",
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/funding-bar.tsx",
+          "type": "registry:component",
+          "target": "components/kit/funding-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plank-progress",
+      "title": "Plank progress",
+      "description": "A funding goal as a bridge deck, one plank per fixed amount.",
+      "type": "registry:component",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/plank-progress.tsx",
+          "type": "registry:component",
+          "target": "components/kit/plank-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "amount-picker",
+      "title": "Amount picker",
+      "description": "Preset amounts and a free amount, capped at what is still needed.",
+      "type": "registry:component",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/amount-picker.tsx",
+          "type": "registry:component",
+          "target": "components/kit/amount-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pledge-panel",
+      "title": "Pledge panel",
+      "description": "Amount, effect and action together.",
+      "type": "registry:component",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json",
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/amount-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/pledge-panel.tsx",
+          "type": "registry:component",
+          "target": "components/kit/pledge-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-card",
+      "title": "Project card",
+      "description": "Photo, place, status and the funding gap.",
+      "type": "registry:component",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json",
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/status-badge.json",
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/funding-bar.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/project-card.tsx",
+          "type": "registry:component",
+          "target": "components/kit/project-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "impact-stat",
+      "title": "Impact stat",
+      "description": "A counted number that always names its source.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/impact-stat.tsx",
+          "type": "registry:component",
+          "target": "components/kit/impact-stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fund-ledger",
+      "title": "Fund ledger",
+      "description": "How the money is split, with a total added up from the rows.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/fund-ledger.tsx",
+          "type": "registry:component",
+          "target": "components/kit/fund-ledger.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notice",
+      "title": "Notice",
+      "description": "Says plainly what is not ready, final or real.",
+      "type": "registry:component",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json",
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/notice.tsx",
+          "type": "registry:component",
+          "target": "components/kit/notice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-map",
+      "title": "Dot map",
+      "description": "Indonesia in dots, with project pins.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/kit/dot-map.tsx",
+          "type": "registry:component",
+          "target": "components/kit/dot-map.tsx"
+        },
+        {
+          "path": "src/components/kit/indonesia-dots.ts",
+          "type": "registry:component",
+          "target": "components/kit/indonesia-dots.ts"
+        }
+      ],
+      "css": {
+        "@keyframes ping-soft": {
+          "0%": {
+            "transform": "scale(0.6)",
+            "opacity": "0.6"
+          },
+          "80%, 100%": {
+            "transform": "scale(2.6)",
+            "opacity": "0"
+          }
+        }
+      }
+    }
+  ]
+}

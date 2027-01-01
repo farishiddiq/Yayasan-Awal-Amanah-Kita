@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "funding-bar",
+  "title": "Funding bar",
+  "description": "Raised, pledged and needed in one line.",
+  "type": "registry:component",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json",
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/status-badge.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/kit/funding-bar.tsx",
+      "type": "registry:component",
+      "target": "components/kit/funding-bar.tsx",
+      "content": "import { motion } from \"motion/react\"\nimport { statusColor, type FundingStatus } from \"@/components/kit/status-badge\"\n\ninterface FundingBarProps {\n  raised: number\n  target: number\n  /* Money someone is about to give. Drawn apart from what is already there. */\n  pledged?: number\n  status?: FundingStatus\n  label: string\n}\n\nconst ease = [0.16, 1, 0.3, 1] as const\n\nexport function FundingBar({ raised, target, pledged = 0, status = \"running\", label }: FundingBarProps) {\n  const pct = (n: number) => (target > 0 ? Math.max(0, Math.min(100, (n / target) * 100)) : 0)\n  const now = pct(raised)\n  const extra = Math.min(100 - now, pct(pledged))\n  return (\n    <div className=\"flex h-2 w-full overflow-hidden rounded-full bg-foreground/10\" role=\"progressbar\" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(now + extra)}>\n      <motion.div className=\"h-full shrink-0\" style={{ background: statusColor[status] }} initial={{ width: 0 }} whileInView={{ width: `${now}%` }} viewport={{ once: true }} transition={{ duration: 1.1, ease, delay: 0.15 }} />\n      <motion.div className=\"h-full shrink-0 bg-brand\" initial={false} animate={{ width: `${extra}%` }} transition={{ duration: 0.5, ease }} />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

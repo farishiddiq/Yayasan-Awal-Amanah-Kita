@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-badge",
+  "title": "Status badge",
+  "description": "Where a project stands: planned, running or done.",
+  "type": "registry:component",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/kit/status-badge.tsx",
+      "type": "registry:component",
+      "target": "components/kit/status-badge.tsx",
+      "content": "import type { ReactNode } from \"react\"\n\nexport type FundingStatus = \"planned\" | \"running\" | \"done\"\nexport const statusColor: Record<FundingStatus, string> = { planned: \"var(--planned)\", running: \"var(--running)\", done: \"var(--done)\" }\n\n/* The dot carries the colour, the word carries the meaning: never one without the other. */\nexport function StatusBadge({ status, children }: { status: FundingStatus; children: ReactNode }) {\n  return (\n    <span className=\"inline-flex w-fit items-center gap-1.5 rounded-full border bg-background px-2 py-0.5 text-xs font-medium whitespace-nowrap text-foreground\">\n      <span aria-hidden className=\"size-1.5 rounded-full\" style={{ background: statusColor[status] }} />\n      {children}\n    </span>\n  )\n}\n"
+    }
+  ]
+}

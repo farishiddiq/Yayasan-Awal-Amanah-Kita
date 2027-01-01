@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "amount-picker",
+  "title": "Amount picker",
+  "description": "Preset amounts and a free amount, capped at what is still needed.",
+  "type": "registry:component",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/kit/amount-picker.tsx",
+      "type": "registry:component",
+      "target": "components/kit/amount-picker.tsx",
+      "content": "import { cn } from \"cn\"\n\nexport interface AmountPickerProps {\n  id: string\n  value: number\n  onChange: (amount: number) => void\n  presets: number[]\n  /* What the project still needs. Nobody can pledge more than that. */\n  max: number\n  currency?: string\n  inputLabel: string\n  format?: (n: number) => string\n  inputClassName?: string\n}\n\nexport function AmountPicker({ id, value, onChange, presets, max, currency = \"AED\", inputLabel, format = (n) => n.toLocaleString(\"id-ID\"), inputClassName }: AmountPickerProps) {\n  return (\n    <div className=\"grid gap-2\">\n      <div className=\"grid grid-cols-4 gap-2\">\n        {presets.map((n) => (\n          <button\n            key={n}\n            type=\"button\"\n            aria-pressed={value === n}\n            onClick={() => onChange(Math.min(max, n))}\n            className={cn(\n              \"h-11 rounded-full border text-sm font-semibold tabular-nums transition-[background,color,border-color,transform] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95\",\n              value === n ? \"border-primary bg-primary text-primary-foreground\" : \"bg-background hover:bg-accent\"\n            )}\n          >\n            {format(n)}\n          </button>\n        ))}\n      </div>\n      <div className={cn(\"flex h-11 items-center rounded-full border bg-background ps-4 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50\", inputClassName)}>\n        <span aria-hidden className=\"text-sm text-muted-foreground\">{currency}</span>\n        <label htmlFor={id} className=\"sr-only\">{inputLabel}</label>\n        <input\n          id={id}\n          inputMode=\"numeric\"\n          autoComplete=\"off\"\n          placeholder={inputLabel}\n          value={value ? format(value) : \"\"}\n          onChange={(e) => onChange(Math.min(max, Number(e.target.value.replace(/\\D/g, \"\").slice(0, 9))))}\n          className=\"h-full w-full min-w-0 bg-transparent px-2 text-base tabular-nums outline-none placeholder:text-muted-foreground md:text-sm\"\n        />\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

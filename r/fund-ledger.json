@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fund-ledger",
+  "title": "Fund ledger",
+  "description": "How the money is split, with a total added up from the rows.",
+  "type": "registry:component",
+  "dependencies": [
+    "motion",
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/kit/fund-ledger.tsx",
+      "type": "registry:component",
+      "target": "components/kit/fund-ledger.tsx",
+      "content": "import { useState } from \"react\"\nimport { motion } from \"motion/react\"\nimport { cn } from \"cn\"\n\ninterface FundLedgerProps {\n  items: { label: string; amount: number }[]\n  currency?: string\n  totalLabel: string\n  format?: (n: number) => string\n}\n\nconst shades = [\"bg-foreground\", \"bg-foreground/65\", \"bg-foreground/40\", \"bg-foreground/20\"]\n\n/* Where the money goes. The total is added up from the rows, so the two can never disagree. */\nexport function FundLedger({ items, currency = \"AED\", totalLabel, format = (n) => n.toLocaleString(\"id-ID\") }: FundLedgerProps) {\n  const [on, setOn] = useState<number | null>(null)\n  const total = items.reduce((n, i) => n + i.amount, 0)\n  return (\n    <div className=\"w-full\">\n      <div aria-hidden className=\"flex h-9 gap-0.5 overflow-hidden rounded-md\">\n        {items.map((item, i) => (\n          <motion.span key={item.label} onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)} className={cn(\"h-full transition-colors duration-200\", on === i ? \"bg-brand\" : shades[i % shades.length])} initial={{ width: 0 }} whileInView={{ width: `${total ? (item.amount / total) * 100 : 0}%` }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.07 }} />\n        ))}\n      </div>\n      <dl className=\"mt-2 text-[15px]\">\n        {items.map((item, i) => (\n          <div key={item.label} onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)} className=\"flex items-center gap-3 border-b py-2.5\">\n            <span aria-hidden className={cn(\"size-2.5 shrink-0 rounded-[3px] transition-colors duration-200\", on === i ? \"bg-brand\" : shades[i % shades.length])} />\n            <dt className=\"min-w-0 flex-1\">{item.label}</dt>\n            <dd className=\"flex gap-3 tabular-nums\"><span className=\"text-muted-foreground\">{format(Math.round((item.amount / total) * 100))}%</span><span className=\"min-w-24 text-end\">{currency} {format(item.amount)}</span></dd>\n          </div>\n        ))}\n        <div className=\"flex justify-between gap-3 pt-3 font-semibold\"><dt>{totalLabel}</dt><dd className=\"tabular-nums\">{currency} {format(total)}</dd></div>\n      </dl>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

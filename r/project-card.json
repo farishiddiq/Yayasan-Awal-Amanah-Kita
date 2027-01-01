@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "project-card",
+  "title": "Project card",
+  "description": "Photo, place, status and the funding gap.",
+  "type": "registry:component",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json",
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/status-badge.json",
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/funding-bar.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/kit/project-card.tsx",
+      "type": "registry:component",
+      "target": "components/kit/project-card.tsx",
+      "content": "import { MapPin } from \"lucide-react\"\nimport { FundingBar } from \"@/components/kit/funding-bar\"\nimport { StatusBadge, type FundingStatus } from \"@/components/kit/status-badge\"\n\ninterface FundingLineProps {\n  raised: number\n  target: number\n  status: FundingStatus\n  currency?: string\n  fundedLabel: string\n  /* Says what is still missing, for example \"Kurang AED 105.000\". */\n  gapLabel: string\n  progressLabel: string\n  format?: (n: number) => string\n}\n\nconst plain = (n: number) => n.toLocaleString(\"id-ID\")\n\n/* Raised and needed always sit side by side, so the gap is never hidden. */\nexport function FundingLine({ raised, target, status, currency = \"AED\", fundedLabel, gapLabel, progressLabel, format = plain }: FundingLineProps) {\n  return (\n    <span className=\"grid gap-2.5\">\n      <span className=\"text-xl font-bold tracking-tight tabular-nums\">{raised >= target ? fundedLabel : gapLabel}</span>\n      <FundingBar raised={raised} target={target} status={status} label={progressLabel} />\n      <span className=\"flex justify-between gap-3 text-sm text-muted-foreground tabular-nums\">\n        <span>{currency} {format(raised)} / {format(target)}</span>\n        <span>{format(Math.round((raised / target) * 100))}%</span>\n      </span>\n    </span>\n  )\n}\n\ninterface ProjectCardProps extends FundingLineProps {\n  title: string\n  place: string\n  image: string\n  statusLabel: string\n  onOpen: () => void\n}\n\nexport function ProjectCard({ title, place, image, statusLabel, onOpen, ...funding }: ProjectCardProps) {\n  return (\n    <button type=\"button\" onClick={onOpen} className=\"group flex h-full w-full flex-col rounded-3xl text-start outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50\">\n      <span className=\"relative block min-h-60 w-full flex-1 overflow-hidden rounded-3xl bg-muted\">\n        <img src={image} alt=\"\" loading=\"lazy\" className=\"absolute inset-0 size-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105\" />\n        <span className=\"absolute start-4 top-4\"><StatusBadge status={funding.status}>{statusLabel}</StatusBadge></span>\n      </span>\n      <span className=\"block w-full pt-5\">\n        <span className=\"block text-[15px] text-muted-foreground\"><MapPin className=\"me-1 inline size-4 align-[-0.15em]\" />{place}</span>\n        <span className=\"mt-1 mb-4 block text-xl leading-snug font-bold tracking-tight\">{title}</span>\n        <FundingLine {...funding} />\n      </span>\n    </button>\n  )\n}\n"
+    }
+  ]
+}

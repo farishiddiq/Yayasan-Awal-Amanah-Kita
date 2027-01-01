@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "impact-stat",
+  "title": "Impact stat",
+  "description": "A counted number that always names its source.",
+  "type": "registry:component",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/kit/impact-stat.tsx",
+      "type": "registry:component",
+      "target": "components/kit/impact-stat.tsx",
+      "content": "import { useEffect, useRef, useState } from \"react\"\nimport { animate, useInView, useReducedMotion } from \"motion/react\"\n\ninterface CountUpProps {\n  value: number\n  prefix?: string\n  format?: (n: number) => string\n}\n\nconst plain = (n: number) => n.toLocaleString(\"id-ID\")\n\n/* Counts once when first seen. Screen readers get the final number straight away. */\nexport function CountUp({ value, prefix = \"\", format = plain }: CountUpProps) {\n  const still = useReducedMotion()\n  const ref = useRef<HTMLSpanElement>(null)\n  const from = useRef(0)\n  const seen = useInView(ref, { once: true, margin: \"0px 0px -10% 0px\" })\n  const [n, setN] = useState(0)\n\n  useEffect(() => {\n    if (!seen) return\n    if (still) {\n      from.current = value\n      setN(value)\n      return\n    }\n    const run = animate(from.current, value, {\n      duration: from.current ? 0.6 : 1.6,\n      ease: [0.16, 1, 0.3, 1],\n      onUpdate: (v) => {\n        from.current = v\n        setN(Math.round(v))\n      },\n    })\n    return () => run.stop()\n  }, [seen, still, value])\n\n  return (\n    <span ref={ref} className=\"tabular-nums\">\n      <span aria-hidden>{prefix}{format(n)}</span>\n      <span className=\"sr-only\">{prefix}{format(value)}</span>\n    </span>\n  )\n}\n\n/* `source` is required on purpose: a number nobody can trace does not belong on the page. */\nexport function ImpactStat({ label, source, ...count }: CountUpProps & { label: string; source: string }) {\n  return (\n    <div>\n      <p className=\"text-4xl leading-none font-bold tracking-[-0.045em] whitespace-nowrap md:text-5xl\"><CountUp {...count} /></p>\n      <p className=\"mt-2.5 text-base font-medium\">{label}</p>\n      <p className=\"mt-0.5 text-sm text-muted-foreground\">{source}</p>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

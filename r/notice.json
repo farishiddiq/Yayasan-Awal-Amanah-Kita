@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notice",
+  "title": "Notice",
+  "description": "Says plainly what is not ready, final or real.",
+  "type": "registry:component",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/philanthropy-theme.json",
+    "https://farishiddiq.github.io/Yayasan-Awal-Amanah-Kita/r/status-badge.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/kit/notice.tsx",
+      "type": "registry:component",
+      "target": "components/kit/notice.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { statusColor, type FundingStatus } from \"@/components/kit/status-badge\"\n\n/* For saying plainly what is not ready, not final or not real. */\nexport function Notice({ title, tone = \"running\", children }: { title: string; tone?: FundingStatus; children: ReactNode }) {\n  return (\n    <div role=\"note\" className=\"flex w-full gap-3 rounded-2xl bg-muted p-4 text-[15px] leading-snug\">\n      <span aria-hidden className=\"mt-1.5 size-2 shrink-0 rounded-full\" style={{ background: statusColor[tone] }} />\n      <div>\n        <p className=\"font-semibold\">{title}</p>\n        <div className=\"mt-1\">{children}</div>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}
