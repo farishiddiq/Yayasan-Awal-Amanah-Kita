@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run registry && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "bash scripts/deploy.sh"
+    "deploy": "bash scripts/deploy.sh",
+    "registry": "node scripts/registry.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.2",

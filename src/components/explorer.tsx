@@ -3,8 +3,10 @@ import { ChevronLeft, ChevronRight, MapPin } from "lucide-react"
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react"
 import { cn } from "cn"
 import { useDonate } from "@/components/donate"
-import { DotMap } from "@/components/dot-map"
-import { Bar, StatusBadge, statusColor } from "@/components/status"
+import { DotMap } from "@/components/kit/dot-map"
+import { FundingBar } from "@/components/kit/funding-bar"
+import { statusColor } from "@/components/kit/status-badge"
+import { StatusBadge } from "@/components/status"
 import { Button } from "@/components/ui/button"
 import { img, progress, projects, thumb, type Status } from "@/data/projects"
 import { useI18n } from "@/lib/i18n"
@@ -26,6 +28,7 @@ export function Explorer() {
   const visible = useMemo(() => projects.filter((p) => filter === "all" || p.status === filter), [filter])
   const shown = useMemo(() => new Set(visible.map((p) => p.id)), [visible])
   const project = projects.find((p) => p.id === id)!
+  const pins = useMemo(() => projects.map((p) => ({ id: p.id, lat: p.lat, lng: p.lng, label: `${p.title[lang]}, ${p.loc[lang]}`, color: statusColor[p.status] })), [lang])
 
   const pick = (next: string) => {
     setTouched(true)
@@ -101,7 +104,7 @@ export function Explorer() {
 
         <div className="flex min-w-0 flex-col">
           <div role="group" aria-label={t.map.label} className="relative flex flex-1 items-center py-4 lg:px-5">
-            <DotMap selected={project} shown={shown} onSelect={pick} />
+            <DotMap pins={pins} selected={id} shown={shown} onSelect={pick} />
           </div>
           <div className="relative overflow-hidden border-t">
             <AnimatePresence mode="popLayout" initial={false}>
@@ -129,7 +132,7 @@ export function Explorer() {
                         <span><strong className="font-semibold">{aed(project.raised)}</strong> <span className="text-muted-foreground">/ {num(project.target)}</span></span>
                         <span className="font-medium">{num(progress(project))}%</span>
                       </div>
-                      <Bar value={progress(project)} status={project.status} />
+                      <FundingBar raised={project.raised} target={project.target} status={project.status} label={t.dialog.progress} />
                     </div>
                     {project.raised < project.target ? (
                       <Button onClick={() => donate(project.id)} className="active:scale-[0.97]">{t.map.fund}</Button>

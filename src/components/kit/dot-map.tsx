@@ -1,16 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { animate, motion, useInView, useMotionValue, useReducedMotion } from "motion/react"
 import { cn } from "cn"
-import { statusColor } from "@/components/status"
-import geo from "@/data/indonesia-dots.json"
-import { projects, type Project } from "@/data/projects"
-import { useI18n } from "@/lib/i18n"
-import { ease } from "@/lib/motion"
+import { geo } from "@/components/kit/indonesia-dots"
 
+export interface MapPin {
+  id: string
+  lat: number
+  lng: number
+  label: string
+  color: string
+}
+
+const ease = [0.16, 1, 0.3, 1] as const
 const COLS = 139
 const ROWS = 54
-const col = (p: Project) => (p.lng - geo.lng0) / geo.step + 1
-const row = (p: Project) => (geo.lat0 - p.lat) / geo.step + 1
+const col = (p: { lng: number }) => (p.lng - geo.lng0) / geo.step + 1
+const row = (p: { lat: number }) => (geo.lat0 - p.lat) / geo.step + 1
 
 /* West to east, so that the plain dot grid folds into the islands instead of scrambling. */
 const dots = [...geo.dots].sort((a, b) => a[0] - b[0] || a[1] - b[1])
@@ -19,13 +24,16 @@ const gridCols = Math.ceil(dots.length / gridRows)
 const smooth = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
 
 interface Props {
-  selected: Project
-  shown: Set<string>
+  pins: MapPin[]
+  selected: string
+  /* Pins outside this set step back. Leave it out to show all. */
+  shown?: Set<string>
   onSelect: (id: string) => void
 }
 
-export function DotMap({ selected, shown, onSelect }: Props) {
-  const { lang } = useI18n()
+export function DotMap({ pins, selected: selectedId, shown, onSelect }: Props) {
+  const selected = pins.find((p) => p.id === selectedId) ?? pins[0]
+  const { lat, lng } = selected
   const still = useReducedMotion()
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -33,7 +41,7 @@ export function DotMap({ selected, shown, onSelect }: Props) {
   const [width, setWidth] = useState(0)
   const x = useMotionValue(0)
   const wake = useRef<(reason?: "ripple") => void>(() => {})
-  const target = useRef(selected)
+  const target = useRef({ lat, lng })
 
   const zoom = width && width < 600 ? 2.1 : 1
   const layer = width * zoom
@@ -48,15 +56,15 @@ export function DotMap({ selected, shown, onSelect }: Props) {
   /* On a phone the map is larger than the screen and glides to the chosen project. */
   useEffect(() => {
     if (!width) return
-    const to = Math.max(width - layer, Math.min(0, width / 2 - col(selected) * cell))
+    const to = Math.max(width - layer, Math.min(0, width / 2 - col({ lng }) * cell))
     const run = animate(x, to, { duration: still ? 0 : 1, ease })
     return () => run.stop()
-  }, [selected, width, layer, cell, x, still])
+  }, [lng, width, layer, cell, x, still])
 
   useEffect(() => {
-    target.current = selected
+    target.current = { lat, lng }
     wake.current("ripple")
-  }, [selected])
+  }, [lat, lng])
 
   const phase = useMemo(() => dots.map(([c], i) => (c / COLS) * 0.55 + ((i * 7919) % 100) / 500), [])
 
@@ -172,14 +180,14 @@ export function DotMap({ selected, shown, onSelect }: Props) {
     <div ref={box} dir="ltr" className="relative w-full overflow-hidden" style={{ height: cell * ROWS || undefined }}>
       <motion.div className="absolute top-0 left-0" style={{ x, width: layer, height: cell * ROWS }}>
         <canvas ref={canvas} aria-hidden className="size-full" />
-        {projects.map((p, i) => {
+        {pins.map((p, i) => {
           const on = p.id === selected.id
-          const visible = shown.has(p.id)
+          const visible = !shown || shown.has(p.id)
           return (
             <motion.button
               key={p.id}
               type="button"
-              aria-label={`${p.title[lang]}, ${p.loc[lang]}`}
+              aria-label={p.label}
               aria-pressed={on}
               tabIndex={visible ? 0 : -1}
               onClick={() => onSelect(p.id)}
@@ -189,10 +197,10 @@ export function DotMap({ selected, shown, onSelect }: Props) {
               animate={{ scale: seen ? (visible ? 1 : 0.35) : 0, opacity: visible ? 1 : 0.35 }}
               transition={{ type: "spring", stiffness: 320, damping: 20, delay: seen && visible && !on ? 0 : i * 0.02 }}
             >
-              {on && <span className="absolute inset-1.5 animate-[ping-soft_1.8s_ease-out_infinite] rounded-full" style={{ background: statusColor[p.status] }} />}
+              {on && <span className="absolute inset-1.5 animate-[ping-soft_1.8s_ease-out_infinite] rounded-full" style={{ background: p.color }} />}
               <span
                 className={cn("relative rounded-full ring-2 ring-background transition-[width,height] duration-300", on ? "size-4" : "size-2.5 group-hover:size-3.5")}
-                style={{ background: statusColor[p.status] }}
+                style={{ background: p.color }}
               />
             </motion.button>
           )

@@ -53,7 +53,7 @@ const id = {
     ],
   },
   cta: { title: ["Berbagi hari ini,", "harapan esok"], body: "Masih ada {n} proyek yang menunggu dana terpenuhi." },
-  dialog: { title: "Rencana donasi", sub: "Pilih proyek dan nominal yang ingin Anda titipkan.", project: "Proyek", amount: "Nominal (AED)", after: "Progres setelah donasi Anda", left: "Sisa kebutuhan", copy: "Salin rencana donasi", copied: "Tersalin", failed: "Gagal menyalin, coba lagi", email: "Kirim lewat email", note: "Pembayaran online belum dibuka. Belum ada dana yang ditarik dari halaman ini.", close: "Tutup" },
+  dialog: { title: "Rencana donasi", sub: "Pilih proyek dan nominal yang ingin Anda titipkan.", project: "Proyek", amount: "Nominal (AED)", progress: "Progres pendanaan", after: "Progres setelah donasi Anda", left: "Sisa kebutuhan", copy: "Salin rencana donasi", copied: "Tersalin", failed: "Gagal menyalin, coba lagi", email: "Kirim lewat email", noteTitle: "Pembayaran online belum dibuka", note: "Belum ada dana yang ditarik dari halaman ini.", close: "Tutup" },
   footer: { contact: "Kontak", explore: "Jelajahi", note: "Gambar di situs ini adalah ilustrasi.", rights: "Semua hak dilindungi." },
 }
 
@@ -112,7 +112,7 @@ const en: Copy = {
     ],
   },
   cta: { title: ["Share today,", "give hope tomorrow"], body: "{n} projects are still waiting to be fully funded." },
-  dialog: { title: "Donation plan", sub: "Choose the project and the amount you want to entrust.", project: "Project", amount: "Amount (AED)", after: "Progress after your donation", left: "Still needed", copy: "Copy donation plan", copied: "Copied", failed: "Could not copy, try again", email: "Send by email", note: "Online payment is not open yet. This page does not take any money.", close: "Close" },
+  dialog: { title: "Donation plan", sub: "Choose the project and the amount you want to entrust.", project: "Project", amount: "Amount (AED)", progress: "Funding progress", after: "Progress after your donation", left: "Still needed", copy: "Copy donation plan", copied: "Copied", failed: "Could not copy, try again", email: "Send by email", noteTitle: "Online payment is not open yet", note: "This page does not take any money.", close: "Close" },
   footer: { contact: "Contact", explore: "Explore", note: "Images on this site are illustrations.", rights: "All rights reserved." },
 }
 
@@ -169,7 +169,7 @@ const ar: Copy = {
     ],
   },
   cta: { title: ["شارك اليوم،", "امنح الأمل غدًا"], body: "المشاريع التي ما زالت تنتظر اكتمال التمويل: {n}." },
-  dialog: { title: "خطة التبرع", sub: "اختر المشروع والمبلغ الذي تودّ التبرع به.", project: "المشروع", amount: "المبلغ (درهم)", after: "التقدم بعد تبرعك", left: "المتبقي", copy: "نسخ خطة التبرع", copied: "تم النسخ", failed: "تعذر النسخ، حاول مرة أخرى", email: "إرسال بالبريد", note: "الدفع الإلكتروني غير متاح بعد. لا تُسحب أي أموال من هذه الصفحة.", close: "إغلاق" },
+  dialog: { title: "خطة التبرع", sub: "اختر المشروع والمبلغ الذي تودّ التبرع به.", project: "المشروع", amount: "المبلغ (درهم)", progress: "تقدم التمويل", after: "التقدم بعد تبرعك", left: "المتبقي", copy: "نسخ خطة التبرع", copied: "تم النسخ", failed: "تعذر النسخ، حاول مرة أخرى", email: "إرسال بالبريد", noteTitle: "الدفع الإلكتروني غير متاح بعد", note: "لا تُسحب أي أموال من هذه الصفحة.", close: "إغلاق" },
   footer: { contact: "اتصل بنا", explore: "استكشف", note: "الصور في هذا الموقع توضيحية.", rights: "جميع الحقوق محفوظة." },
 }
 

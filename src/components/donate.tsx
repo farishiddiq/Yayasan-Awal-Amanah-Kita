@@ -1,58 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
 import { Check, Copy as CopyIcon, Mail } from "lucide-react"
-import { Bar } from "@/components/status"
+import { AmountPicker } from "@/components/kit/amount-picker"
+import { Notice } from "@/components/kit/notice"
+import { FundingBar } from "@/components/kit/funding-bar"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { openProjects, projects } from "@/data/projects"
 import { site } from "@/data/site"
 import { useI18n } from "@/lib/i18n"
-import { cn } from "cn"
 
 type Open = (projectId?: string, amount?: number) => void
 const Ctx = createContext<Open>(() => {})
 export const useDonate = () => useContext(Ctx)
 
-export const presets = [500, 1000, 5000, 25000]
-
-export function Presets({ value, onPick, className, list = presets }: { value: number; onPick: (n: number) => void; className?: string; list?: number[] }) {
-  const { num } = useI18n()
-  return (
-    <div className={cn("grid grid-cols-4 gap-1.5", className)}>
-      {list.map((n) => (
-        <button
-          key={n}
-          type="button"
-          aria-pressed={value === n}
-          onClick={() => onPick(n)}
-          className={cn(
-            "h-10 rounded-md border text-sm font-medium tabular-nums transition-[background,color,border-color,transform] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95",
-            value === n ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-accent"
-          )}
-        >
-          {num(n)}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-export function AmountInput({ value, onChange, max, label, id }: { value: number; onChange: (n: number) => void; max: number; label: string; id: string }) {
-  const { num } = useI18n()
-  return (
-    <div className="flex h-10 items-center rounded-md border bg-background ps-3 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50">
-      <span className="text-sm text-muted-foreground" aria-hidden>AED</span>
-      <label htmlFor={id} className="sr-only">{label}</label>
-      <input
-        id={id}
-        inputMode="numeric"
-        placeholder={label}
-        value={value ? num(value) : ""}
-        onChange={(e) => onChange(Math.min(max, Number(e.target.value.replace(/\D/g, "").slice(0, 9))))}
-        className="h-full w-full min-w-0 bg-transparent px-2 text-base tabular-nums outline-none placeholder:text-muted-foreground md:text-sm"
-      />
-    </div>
-  )
-}
+const presets = [500, 1000, 5000, 25000]
 
 export function DonateProvider({ children }: { children: ReactNode }) {
   const { t, lang, num, aed } = useI18n()
@@ -120,8 +81,7 @@ export function DonateProvider({ children }: { children: ReactNode }) {
 
           <div className="grid gap-2">
             <span className="text-sm font-medium">{t.dialog.amount}</span>
-            <Presets value={amount} onPick={setAmount} />
-            <AmountInput id="donate-amount" label={t.bridge.custom} value={give} onChange={setAmount} max={gap} />
+            <AmountPicker id="donate-amount" inputLabel={t.bridge.custom} presets={presets} value={give} onChange={setAmount} max={gap} format={num} />
           </div>
 
           <div className="grid gap-3 rounded-xl border bg-muted p-4 text-sm">
@@ -129,7 +89,7 @@ export function DonateProvider({ children }: { children: ReactNode }) {
               <span>{t.dialog.after}</span>
               <strong className="font-semibold tabular-nums">{num(now + extra, 2)}%</strong>
             </div>
-            <Bar key={id} value={now} extra={extra} status={project.status} />
+            <FundingBar key={id} raised={project.raised} target={project.target} pledged={give} status={project.status} label={t.dialog.after} />
             <div className="flex justify-between gap-4 text-muted-foreground">
               <span>{t.dialog.left}</span>
               <span className="tabular-nums">{aed(gap - give)}</span>
@@ -146,7 +106,7 @@ export function DonateProvider({ children }: { children: ReactNode }) {
                 <a href={`mailto:${site.email}?subject=${encodeURIComponent(t.dialog.title)}&body=${encodeURIComponent(plan)}`}><Mail />{t.dialog.email}</a>
               </Button>
             )}
-            <p className="text-sm text-muted-foreground">{t.dialog.note}</p>
+            <Notice tone="planned" title={t.dialog.noteTitle}>{t.dialog.note}</Notice>
           </div>
         </DialogContent>
       </Dialog>

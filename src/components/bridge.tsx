@@ -1,9 +1,8 @@
 import { useMemo, useRef, useState } from "react"
-import { ArrowRight } from "lucide-react"
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { cn } from "cn"
-import { AmountInput, Presets, useDonate } from "@/components/donate"
-import { Button } from "@/components/ui/button"
+import { useDonate } from "@/components/donate"
+import { PledgePanel } from "@/components/kit/pledge-panel"
 import { fill } from "@/data/copy"
 import { projects } from "@/data/projects"
 import { useI18n } from "@/lib/i18n"
@@ -125,21 +124,20 @@ function Scene({ cables, built, given, label }: { cables: number; built: number;
 function Panel({ amount, setAmount }: { amount: number; setAmount: (n: number) => void }) {
   const { t, num, aed } = useI18n()
   const donate = useDonate()
-  const list = [500, 5000, 25000, GAP]
   return (
-    <div className="w-full rounded-2xl border bg-muted p-1 md:w-[25rem]">
-      <div className="grid gap-2.5 rounded-xl border bg-background p-3 md:gap-3 md:p-4">
-        <Presets list={list} value={amount} onPick={setAmount} />
-        <div className="max-md:[@media(max-height:780px)]:hidden"><AmountInput id="bridge-amount" label={t.bridge.custom} value={amount} max={GAP} onChange={setAmount} /></div>
-        <Button size="lg" className="group h-11 active:scale-[0.98]" disabled={!amount} onClick={() => donate(project.id, amount)}>
-          {fill(t.bridge.go, { amount: aed(amount) })}
-          <ArrowRight className="transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180" />
-        </Button>
-      </div>
-      <p aria-live="polite" className="px-4 py-2.5 text-sm">
-        {amount >= GAP ? t.bridge.complete : fill(t.bridge.adds, { n: num(amount / PLANK, 2) })}
-      </p>
-    </div>
+    <PledgePanel
+      id="bridge-amount"
+      presets={[500, 5000, 25000, GAP]}
+      value={amount}
+      onChange={setAmount}
+      max={GAP}
+      format={num}
+      inputLabel={t.bridge.custom}
+      inputClassName="max-md:[@media(max-height:780px)]:hidden"
+      cta={fill(t.bridge.go, { amount: aed(amount) })}
+      onSubmit={() => donate(project.id, amount)}
+      impact={amount >= GAP ? t.bridge.complete : fill(t.bridge.adds, { n: num(amount / PLANK, 2) })}
+    />
   )
 }
 
@@ -196,7 +194,7 @@ export function Bridge() {
           </div>
           <AnimatePresence>
             {view.stage === 2 && (
-              <motion.div className="w-full md:w-auto" initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: 0.55, ease }}>
+              <motion.div className="w-full md:w-[25rem]" initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: 0.55, ease }}>
                 <Panel amount={amount} setAmount={setAmount} />
               </motion.div>
             )}

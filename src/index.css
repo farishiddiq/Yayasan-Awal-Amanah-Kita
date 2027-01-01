@@ -93,6 +93,7 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html:has(#jump) { @media (width < 64rem) { scroll-padding-top: 7.5rem; } }
   body { @apply bg-background text-foreground font-sans antialiased; overflow-x: clip; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
-import { Menu, Moon, Sun, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { cn } from "cn"
 import { useDonate } from "@/components/donate"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import type { Lang } from "@/data/copy"
@@ -30,41 +31,6 @@ function LangSwitch() {
         </button>
       ))}
     </div>
-  )
-}
-
-function ThemeToggle() {
-  const { t } = useI18n()
-  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const root = document.documentElement
-    const flip = () => {
-      const dark = root.classList.toggle("dark")
-      try {
-        localStorage.setItem("theme", dark ? "dark" : "light")
-      } catch {
-        /* not essential */
-      }
-    }
-    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip()
-    const r = e.currentTarget.getBoundingClientRect()
-    const x = r.left + r.width / 2
-    const y = r.top + r.height / 2
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-    document
-      .startViewTransition(flip)
-      .ready.then(() =>
-        root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 650, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
-        )
-      )
-      .catch(() => {})
-  }
-  return (
-    <Button variant="ghost" size="icon" onClick={toggle} aria-label={t.nav.theme}>
-      <Sun className="dark:hidden" />
-      <Moon className="hidden dark:block" />
-    </Button>
   )
 }
 
@@ -101,7 +67,7 @@ export function Nav() {
         </nav>
         <div className="ms-auto flex items-center gap-1.5">
           <div className="hidden md:block"><LangSwitch /></div>
-          <ThemeToggle />
+          <ThemeToggle label={t.nav.theme} />
           <Button className="hidden sm:inline-flex" onClick={() => donate()}>{t.donate}</Button>
           <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}

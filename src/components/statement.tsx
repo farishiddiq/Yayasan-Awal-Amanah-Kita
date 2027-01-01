@@ -1,8 +1,9 @@
 import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react"
+import { CountUp } from "@/components/kit/impact-stat"
 import { totals } from "@/data/projects"
 import { useI18n } from "@/lib/i18n"
-import { Counter, Reveal } from "@/lib/motion"
+import { Reveal } from "@/lib/motion"
 
 function Word({ children, p, range }: { children: string; p: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(p, range, [0.16, 1])
@@ -10,7 +11,7 @@ function Word({ children, p, range }: { children: string; p: MotionValue<number>
 }
 
 export function Statement() {
-  const { t } = useI18n()
+  const { t, num } = useI18n()
   const still = useReducedMotion()
   const ref = useRef<HTMLParagraphElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] })
@@ -32,7 +33,7 @@ export function Statement() {
           <Reveal key={label} delay={i * 0.08} className={`flex flex-col-reverse justify-end ${i === 3 ? "col-span-3 lg:col-span-1" : ""}`}>
             <dt className="mt-2 text-base text-muted-foreground">{label}</dt>
             <dd className="text-[clamp(2.75rem,1.6rem+3.4vw,4.5rem)] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap">
-              <Counter value={value} prefix={i === 3 ? "AED " : ""} />
+              <CountUp value={value} format={num} prefix={i === 3 ? "AED " : ""} />
             </dd>
           </Reveal>
         ))}

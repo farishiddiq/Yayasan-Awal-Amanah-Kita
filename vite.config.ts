@@ -6,5 +6,10 @@ import { defineConfig } from "vite"
 export default defineConfig({
   base: "/Yayasan-Awal-Amanah-Kita/",
   plugins: [react(), tailwindcss()],
+  build: {
+    rolldownOptions: {
+      input: { main: path.resolve(import.meta.dirname, "index.html"), docs: path.resolve(import.meta.dirname, "design-system/index.html") },
+    },
+  },
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
 })

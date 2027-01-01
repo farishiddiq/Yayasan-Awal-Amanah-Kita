@@ -3,28 +3,16 @@ import { AnimatePresence, motion } from "motion/react"
 import { MapPin } from "lucide-react"
 import { cn } from "cn"
 import { useDonate } from "@/components/donate"
-import { Bar, StatusBadge } from "@/components/status"
+import { FundingLine, ProjectCard } from "@/components/kit/project-card"
+import { StatusBadge } from "@/components/status"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { fill } from "@/data/copy"
-import { img, progress, projects, type Program, type Project } from "@/data/projects"
+import { img, projects, type Program, type Project } from "@/data/projects"
 import { useI18n } from "@/lib/i18n"
 import { ease, Reveal } from "@/lib/motion"
 
 const tabs: ("all" | Program)[] = ["all", "infrastructure", "welfare", "green"]
-
-function Money({ p }: { p: Project }) {
-  const { t, num, aed } = useI18n()
-  return (
-    <div className="grid gap-2.5 text-sm">
-      <div className="flex justify-between gap-3 tabular-nums">
-        <span><strong className="font-semibold">{aed(p.raised)}</strong> <span className="text-muted-foreground">/ {num(p.target)}</span></span>
-        <span className="font-medium">{p.raised >= p.target ? t.projects.funded : `${num(progress(p))}%`}</span>
-      </div>
-      <Bar value={progress(p)} status={p.status} />
-    </div>
-  )
-}
 
 export function Projects() {
   const { t, lang, num } = useI18n()
@@ -36,6 +24,7 @@ export function Projects() {
 
   const list = projects.filter((p) => tab === "all" || p.program === tab)
   const shown = all ? list : list.slice(0, 6)
+  const money = (p: Project) => ({ raised: p.raised, target: p.target, status: p.status, fundedLabel: t.projects.funded, progressLabel: t.dialog.progress, format: num })
   const name = (k: (typeof tabs)[number]) => (k === "all" ? t.projects.all : t.programs[k].title)
 
   return (
@@ -67,17 +56,7 @@ export function Projects() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.55, ease, delay: (i % 3) * 0.06 }}
               >
-                <button type="button" onClick={() => { setLast(p); setOpen(p) }} className="group flex h-full w-full flex-col rounded-2xl border bg-card p-1 text-start outline-none transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-foreground/30 focus-visible:ring-[3px] focus-visible:ring-ring/50">
-                  <span className="relative block aspect-16/10 w-full overflow-hidden rounded-xl">
-                    <img src={img(p.img)} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                    <span className="absolute start-3 top-3"><StatusBadge status={p.status} /></span>
-                  </span>
-                  <span className="flex w-full flex-1 flex-col p-4">
-                    <span className="text-lg leading-snug font-semibold tracking-tight">{p.title[lang]}</span>
-                    <span className="mt-1 mb-5 flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-3.5" />{p.loc[lang]}</span>
-                    <span className="mt-auto block"><Money p={p} /></span>
-                  </span>
-                </button>
+                <ProjectCard title={p.title[lang]} place={p.loc[lang]} image={img(p.img)} statusLabel={t.status[p.status]} onOpen={() => { setLast(p); setOpen(p) }} {...money(p)} />
               </motion.li>
             ))}
           </AnimatePresence>
@@ -103,7 +82,7 @@ export function Projects() {
             </div>
             <DialogTitle className="text-2xl leading-tight tracking-tight">{last.title[lang]}</DialogTitle>
             <DialogDescription className="text-base text-foreground">{last.desc[lang]}</DialogDescription>
-            <Money p={last} />
+            <FundingLine {...money(last)} />
             {last.raised < last.target && (
               <Button size="lg" className="mt-1 h-11" onClick={() => { setOpen(null); donate(last.id) }}>{t.map.fund}</Button>
             )}
