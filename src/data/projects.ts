@@ -37,3 +37,4 @@ export const byProgram = (program: Program) => {
   const list = projects.filter((p) => p.program === program)
   return { count: list.length, raised: sum(list, "raised") }
 }
+export const thumb = (name: string) => img(`kecil/${name}`)

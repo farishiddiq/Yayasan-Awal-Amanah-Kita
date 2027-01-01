@@ -5,7 +5,7 @@ import { useDonate } from "@/components/donate"
 import { Explorer } from "@/components/explorer"
 import { Button } from "@/components/ui/button"
 import { fill } from "@/data/copy"
-import { img, totals } from "@/data/projects"
+import { thumb, totals } from "@/data/projects"
 import { useI18n } from "@/lib/i18n"
 import { ease } from "@/lib/motion"
 
@@ -31,7 +31,7 @@ function Window() {
       <AnimatePresence initial={false}>
         <motion.img
           key={shots[i]}
-          src={img(shots[i])}
+          src={thumb(shots[i])}
           alt=""
           className="absolute inset-0 size-full object-cover"
           initial={{ y: "100%", scale: 1.3 }}

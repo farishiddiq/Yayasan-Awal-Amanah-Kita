@@ -6,7 +6,7 @@ import { useDonate } from "@/components/donate"
 import { DotMap } from "@/components/dot-map"
 import { Bar, StatusBadge, statusColor } from "@/components/status"
 import { Button } from "@/components/ui/button"
-import { img, progress, projects, type Status } from "@/data/projects"
+import { img, progress, projects, thumb, type Status } from "@/data/projects"
 import { useI18n } from "@/lib/i18n"
 import { ease } from "@/lib/motion"
 
@@ -88,7 +88,7 @@ export function Explorer() {
                 className="relative flex w-full items-center gap-3 rounded-lg p-2 text-start outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 {p.id === id && <motion.span layoutId="map-row" className="absolute inset-0 rounded-lg bg-muted" transition={{ duration: 0.5, ease }} />}
-                <img src={img(p.img)} alt="" loading="lazy" className="relative size-10 shrink-0 rounded-md object-cover" />
+                <img src={thumb(p.img)} alt="" loading="lazy" className="relative size-10 shrink-0 rounded-md object-cover" />
                 <span className="relative min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{p.title[lang]}</span>
                   <span className="block truncate text-[13px] text-muted-foreground">{p.loc[lang]}</span>
