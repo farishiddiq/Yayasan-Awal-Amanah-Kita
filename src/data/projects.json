@@ -1,0 +1,452 @@
+[
+ {
+  "id": "KJ-2025-0012",
+  "title": {
+   "id": "Jembatan Desa Lembah Harapan",
+   "en": "Lembah Harapan Bridge",
+   "ar": "جسر قرية ليمباه"
+  },
+  "loc": {
+   "id": "Sulawesi Tengah",
+   "en": "Central Sulawesi",
+   "ar": "سولاويسي الوسطى"
+  },
+  "desc": {
+   "id": "Pembangunan jembatan gantung untuk menghubungkan desa terpencil dengan akses sekolah dasar dan pelayanan kesehatan utama.",
+   "en": "Construction of a suspension bridge to connect a remote village with elementary schools and vital health services.",
+   "ar": "بناء جسر معلق لربط القرية النائية بالمدارس الابتدائية والمرافق والخدمات الصحية الأساسية."
+  },
+  "raised": 420000,
+  "target": 525000,
+  "status": "running",
+  "program": "infrastructure",
+  "img": "lembah-harapan",
+  "lat": -1.43,
+  "lng": 120.47
+ },
+ {
+  "id": "KJ-2025-0014",
+  "title": {
+   "id": "Jembatan Desa Watu Mori",
+   "en": "Watu Mori Suspension Bridge",
+   "ar": "جسر معلق في قرية واتو موري"
+  },
+  "loc": {
+   "id": "Nusa Tenggara Timur",
+   "en": "East Nusa Tenggara",
+   "ar": "نوسا تينجارا الشرقية"
+  },
+  "desc": {
+   "id": "Pembangunan jembatan gantung sepanjang 120 meter di atas air deras untuk mobilisasi logistik harian.",
+   "en": "Building a suspension bridge of 120 meters spanning dangerous rivers to ensure daily logistics flow.",
+   "ar": "بناء جسر معلق بطول 120 متراً فوق تيارات نهرية جارفة لتسهيل نقل الإمدادات الحركية واليومية."
+  },
+  "raised": 180000,
+  "target": 400000,
+  "status": "running",
+  "program": "infrastructure",
+  "img": "jembatan-hutan",
+  "lat": -8.6,
+  "lng": 121.08
+ },
+ {
+  "id": "KJ-2025-0013",
+  "title": {
+   "id": "Listrik Masuk Desa Suka Maju",
+   "en": "Solar Village Grid in Suka Maju",
+   "ar": "شبكة كهرباء قرية سوكا ماجو"
+  },
+  "loc": {
+   "id": "Nusa Tenggara Barat",
+   "en": "West Nusa Tenggara",
+   "ar": "نوسا تينجارا الغربية"
+  },
+  "desc": {
+   "id": "Penyediaan listrik tenaga surya mandiri secara gotong-royong untuk 120 rumah tangga desa yang terisolir.",
+   "en": "Provision of independent solar home systems through solid cooperative work for 120 isolated houses.",
+   "ar": "توفير أنظمة طاقة شمسية مستقلة ومجانية بالكامل للإنارة والتعليم لـ 120 منزلاً نائياً."
+  },
+  "raised": 310000,
+  "target": 310000,
+  "status": "done",
+  "program": "infrastructure",
+  "img": "suka-maju",
+  "lat": -8.58,
+  "lng": 117.38
+ },
+ {
+  "id": "KJ-2025-0015",
+  "title": {
+   "id": "Listrik Masuk Desa Bintang Timur",
+   "en": "Bintang Timur Solar Grid",
+   "ar": "شبكة طاقة شمسية في بيتانج تيمور"
+  },
+  "loc": {
+   "id": "Sulawesi Selatan",
+   "en": "South Sulawesi",
+   "ar": "سولاويسي الجنوبية"
+  },
+  "desc": {
+   "id": "Rencana penyediaan listrik solar home system terpusat untuk 150 keluarga di wilayah pesisir terpencil.",
+   "en": "Plans for a centralized solar home system network for 150 families in isolated coastal zones.",
+   "ar": "خطة لإنشاء شبكة طاقة شمسية منزلية مركزية لـ 150 أسرة معوزة في المناطق الساحلية المعزولة."
+  },
+  "raised": 60000,
+  "target": 400000,
+  "status": "planned",
+  "program": "infrastructure",
+  "img": "tiang-listrik",
+  "lat": -4.11,
+  "lng": 119.98
+ },
+ {
+  "id": "KJ-2025-0017",
+  "title": {
+   "id": "Sumur Air Bersih Maluku",
+   "en": "Maluku Deep Clean Water Well",
+   "ar": "بئر مياه عميقة في جزر مولوكو"
+  },
+  "loc": {
+   "id": "Maluku",
+   "en": "Maluku Islands",
+   "ar": "جزر مولوكو"
+  },
+  "desc": {
+   "id": "Geolistrik dan pengeboran air bersih sedalam 80 meter guna memenuhi kebutuhan konsumsi harian desa kering.",
+   "en": "Geoelectrical survey and drilling 80 meters deep to secure safe consumption water for dry inland zones.",
+   "ar": "المسح الجيوفيزيائي وحفر بئر مياه نظيفة بعمق 80 متراً لتوفير حاجة الشرب اليومية للقرية الجافة."
+  },
+  "raised": 25000,
+  "target": 250000,
+  "status": "planned",
+  "program": "infrastructure",
+  "img": "sumur-maluku",
+  "lat": -3.2,
+  "lng": 129.5
+ },
+ {
+  "id": "KJ-2025-0030",
+  "title": {
+   "id": "Sumur Wakaf Sumba",
+   "en": "Sumba Waqf Well",
+   "ar": "بئر وقف سومبا"
+  },
+  "loc": {
+   "id": "Nusa Tenggara Timur",
+   "en": "East Nusa Tenggara",
+   "ar": "نوسا تينجارا الشرقية"
+  },
+  "desc": {
+   "id": "Penyediaan sumur bor sedalam 100 meter di wilayah kering Sumba Timur untuk ratusan keluarga.",
+   "en": "Providing a 100-meter deep well in the dry East Sumba region for hundreds of families.",
+   "ar": "توفير بئر بعمق 100 متر في منطقة شرق سومبا الجافة لمئات العائلات."
+  },
+  "raised": 300000,
+  "target": 300000,
+  "status": "done",
+  "program": "infrastructure",
+  "img": "sumur-sumba",
+  "lat": -9.6,
+  "lng": 120.2
+ },
+ {
+  "id": "KJ-2025-0016",
+  "title": {
+   "id": "Perbaikan Jalan Desa Mekar Jaya",
+   "en": "Mekar Jaya Road Improvement",
+   "ar": "تحسين الطرق في ميكار جايا"
+  },
+  "loc": {
+   "id": "Kalimantan Barat",
+   "en": "West Kalimantan",
+   "ar": "غرب كليمنتان"
+  },
+  "desc": {
+   "id": "Pengerasan jalan tanah berlumpur sejauh 4 KM untuk mempermudah akses ambulans dan kegiatan ekonomi warga.",
+   "en": "Hardening 4 KM of muddy dirt roads to optimize ambulance access and stimulate robust local trade.",
+   "ar": "رصف 4 كيلومترات من الطرق الترابية الموحلة لتسهيل مرور الإسعاف وتنشيط الحركة التجارية اليومية."
+  },
+  "raised": 240000,
+  "target": 400000,
+  "status": "running",
+  "program": "infrastructure",
+  "img": "jalan-mekar-jaya",
+  "lat": -0.1,
+  "lng": 111.4
+ },
+ {
+  "id": "KJ-2025-0032",
+  "title": {
+   "id": "Akses Jalan Desa Pesisir Banten",
+   "en": "Banten Coastal Road",
+   "ar": "طريق ساحل بانتين"
+  },
+  "loc": {
+   "id": "Banten",
+   "en": "Banten",
+   "ar": "بانتن"
+  },
+  "desc": {
+   "id": "Pengecoran jalan desa pesisir yang sering banjir rob agar akses logistik tetap lancar.",
+   "en": "Concreting coastal village roads that are often flooded so that logistics access remains smooth.",
+   "ar": "صب طرق القرى الساحلية التي غالباً ما تغمرها الفيضانات بحيث يظل الوصول اللوجستي سلساً."
+  },
+  "raised": 500000,
+  "target": 500000,
+  "status": "done",
+  "program": "infrastructure",
+  "img": "jalan-banten",
+  "lat": -6.4,
+  "lng": 106.1
+ },
+ {
+  "id": "KJ-2025-0018",
+  "title": {
+   "id": "Pembangunan Klinik Sehat Deli",
+   "en": "Health Clinic Construction in Deli",
+   "ar": "بناء عيادة صحية في ديلي"
+  },
+  "loc": {
+   "id": "Sumatera Utara",
+   "en": "North Sumatra",
+   "ar": "سومطرة الشمالية"
+  },
+  "desc": {
+   "id": "Penyusunan bata dan beton untuk klinik pratama gratis dengan dokter siaga 24 jam di pesisir Deli.",
+   "en": "Masonry and concrete assembly for a free healthcare facility staffed with full-duty physicians.",
+   "ar": "بناء وتشييد جدران وأقسام عيادة طبية مجانية لخدمة الآلاف من المرضى في سواحل ديلي النائية."
+  },
+  "raised": 150000,
+  "target": 500000,
+  "status": "running",
+  "program": "infrastructure",
+  "img": "klinik-deli",
+  "lat": 3.59,
+  "lng": 98.67
+ },
+ {
+  "id": "KJ-2025-0034",
+  "title": {
+   "id": "Klinik Apung Kapuas",
+   "en": "Kapuas Floating Clinic",
+   "ar": "عيادة كابواس العائمة"
+  },
+  "loc": {
+   "id": "Kalimantan Tengah",
+   "en": "Central Kalimantan",
+   "ar": "وسط كليمنتان"
+  },
+  "desc": {
+   "id": "Pengadaan kapal klinik kesehatan keliling untuk menjangkau desa-desa di sepanjang sungai Kapuas.",
+   "en": "Procurement of mobile health clinic ships to reach villages along the Kapuas River.",
+   "ar": "توفير سفن عيادة صحية متنقلة للوصول إلى القرى الواقعة على طول نهر كابواس."
+  },
+  "raised": 750000,
+  "target": 750000,
+  "status": "done",
+  "program": "infrastructure",
+  "img": "klinik-kapuas",
+  "lat": -2.3,
+  "lng": 114
+ },
+ {
+  "id": "KJ-2025-0019",
+  "title": {
+   "id": "Perumahan Layak Sasak Riau",
+   "en": "Dignified Sasak Housing Riau",
+   "ar": "منازل كريمة للأسر الفقيرة في رياو"
+  },
+  "loc": {
+   "id": "Riau",
+   "en": "Riau Province",
+   "ar": "مقاطعة رياو"
+  },
+  "desc": {
+   "id": "Pembangunan kembali 12 rumah bilik rapuh menjadi rumah bata permanen yang kokoh, sehat, dan berventilasi.",
+   "en": "Reconstructing 12 crumbling bamboo shelters into safe, high-ventilation, brick permanent residences.",
+   "ar": "ترميم وإعادة بناء 12 منزلاً من القش الضعيف إلى بيوت إسمنتية وبنائية متينة وصحية."
+  },
+  "raised": 200000,
+  "target": 200000,
+  "status": "done",
+  "program": "infrastructure",
+  "img": "rumah-riau",
+  "lat": 0.5,
+  "lng": 101.44
+ },
+ {
+  "id": "KJ-2025-0036",
+  "title": {
+   "id": "Bedah Rumah Pesisir Buton",
+   "en": "Buton Coastal Housing Repair",
+   "ar": "إصلاح مساكن بوتون الساحلية"
+  },
+  "loc": {
+   "id": "Sulawesi Tenggara",
+   "en": "Southeast Sulawesi",
+   "ar": "جنوب شرق سولاويسي"
+  },
+  "desc": {
+   "id": "Renovasi rumah panggung nelayan yang hampir roboh menjadi hunian yang aman dari pasang surut air laut.",
+   "en": "Renovation of almost collapsing stilt houses of fishermen into dwellings safe from sea tides.",
+   "ar": "ترميم بيوت الصيادين شبه المنهارة وتحويلها إلى مساكن آمنة من مد وجزر البحر."
+  },
+  "raised": 120000,
+  "target": 300000,
+  "status": "running",
+  "program": "infrastructure",
+  "img": "rumah-buton",
+  "lat": -5.3,
+  "lng": 122.5
+ },
+ {
+  "id": "KJ-2025-0020",
+  "title": {
+   "id": "Nutrisi Anak Yatim Garut",
+   "en": "Healthy Nutrients for Garut Orphans",
+   "ar": "تأمين الغذاء للأيتام في غاروت"
+  },
+  "loc": {
+   "id": "Jawa Barat",
+   "en": "West Java",
+   "ar": "جاوة الغربية"
+  },
+  "desc": {
+   "id": "Pemberian katering asupan sehat 3 kali sehari serta suplemen perkembangan fisis untuk 65 anak yatim dhuafa.",
+   "en": "Delivery of robust healthy meals 3 times daily and physical supplements for 65 orphans in need.",
+   "ar": "تقديم الوجبات والوجبات الغذائية الصحية ثلاث مرات يومياً وتجهيز حزم المكملات لـ 65 طفلاً يتيماً محتاجاً."
+  },
+  "raised": 360000,
+  "target": 400000,
+  "status": "running",
+  "program": "welfare",
+  "img": "nutrisi-garut",
+  "lat": -7.21,
+  "lng": 107.89
+ },
+ {
+  "id": "KJ-2025-0021",
+  "title": {
+   "id": "Beasiswa Mentari Anak Yatim",
+   "en": "Mentari Orphan Scholarships",
+   "ar": "منح مينتاري الدراسية للأيتام"
+  },
+  "loc": {
+   "id": "Sumatera Barat",
+   "en": "West Sumatra",
+   "ar": "سومطرة الغربية"
+  },
+  "desc": {
+   "id": "Jaminan dana SPP, buku, perlengkapan digital, seragam, serta uang saku untuk kelangsungan sekolah anak yatim.",
+   "en": "Securing tuition support, books, stationery, uniform costs, and allowances to protect kids' education track.",
+   "ar": "تأمين الرسوم الدراسية والكتب والملابس المدرسية وتقديم مصروف الجيب لضمان مواصلة اليتيم لتعليمه."
+  },
+  "raised": 30000,
+  "target": 300000,
+  "status": "planned",
+  "program": "welfare",
+  "img": "beasiswa-mentari",
+  "lat": -0.94,
+  "lng": 100.36
+ },
+ {
+  "id": "KJ-2025-0022",
+  "title": {
+   "id": "Reboisasi Lindung Ngadas",
+   "en": "Ngadas Protective Reforestation",
+   "ar": "إعادة تشجير محمية نغاداس"
+  },
+  "loc": {
+   "id": "Jawa Timur",
+   "en": "East Java",
+   "ar": "جاوة الشرقية"
+  },
+  "desc": {
+   "id": "Penanaman 5.000 pohon mahoni dan beringin di sabuk tebing gundul pegunungan Bromo guna memitigasi bencana tanah longsor.",
+   "en": "Planting 5,000 mahogany and banyan trees along bald mountain slopes surrounding Bromo to end landslide risks.",
+   "ar": "زراعة 5000 شجرة عريضة على المنحدرات الجبلية المحيطة بجبل برومو للحد من مخاطر الانزلاقات الطينية."
+  },
+  "raised": 125000,
+  "target": 250000,
+  "status": "running",
+  "program": "green",
+  "img": "tanam-lereng",
+  "lat": -8,
+  "lng": 112.63
+ },
+ {
+  "id": "KJ-2025-0024",
+  "title": {
+   "id": "Penyelamatan Bakau Meulaboh",
+   "en": "Meulaboh Mangrove Restoration",
+   "ar": "أشجار القرم في كوارث مولابوه"
+  },
+  "loc": {
+   "id": "Aceh",
+   "en": "Aceh Province",
+   "ar": "أتشيه"
+  },
+  "desc": {
+   "id": "Rencana penanaman 10.000 bibit mangrove di sepanjang bibir pantai rawan abrasi pasca-tsunami.",
+   "en": "Strategic plan to plant 10,000 mangrove saplings along coastline zones targeted by strong sea abrasion.",
+   "ar": "خطة زراعية لغرس 10 آلاف شتلة من أشجار القرم والمنغروف لحماية الشريط الساحلي المعرض لعمليات التآكل."
+  },
+  "raised": 0,
+  "target": 550000,
+  "status": "planned",
+  "program": "green",
+  "img": "tanam-bakau",
+  "lat": 4.14,
+  "lng": 96.12
+ },
+ {
+  "id": "KJ-2025-0023",
+  "title": {
+   "id": "Permakultur Pertanian Sentani",
+   "en": "Permaculture Farms in Sentani",
+   "ar": "زراعة مستدامة في قرى سينتاني"
+  },
+  "loc": {
+   "id": "Papua",
+   "en": "Papua Basin",
+   "ar": "بابوا"
+  },
+  "desc": {
+   "id": "Memberi modal, bibit sayur organik, dan alat pertanian modern untuk kelompok tani. Hasil panen sepenuhnya diserap gratis oleh warga.",
+   "en": "Financing local agricultural collectives, organic inputs, and tools. 100% of yield is absorbed entirely and freely by villagers.",
+   "ar": "دعم المزارع المحلي بالأدوات والبذور العضوية والتدريب، لتوزع المحاصيل الناتجة بالكامل بالمجان على أهالي المنطقة."
+  },
+  "raised": 450000,
+  "target": 450000,
+  "status": "done",
+  "program": "green",
+  "img": "kebun-sayur",
+  "lat": -2.53,
+  "lng": 140.71
+ },
+ {
+  "id": "KJ-2025-0025",
+  "title": {
+   "id": "Hortikultura Lestari Mahakam",
+   "en": "Mahakam Organic Livelihoods",
+   "ar": "مشروع الخضار والتمكين في ماهاكام"
+  },
+  "loc": {
+   "id": "Kalimantan Timur",
+   "en": "East Kalimantan",
+   "ar": "شرق كليمنتان"
+  },
+  "desc": {
+   "id": "Penyaluran pupuk organik, sarana panen, dan penjaminan serapan gizi desa untuk 40 kepala keluarga tani prasejahtera.",
+   "en": "Provision of organic fertilization, harvest kits, and nutrient security for 40 pre-welfare farming families.",
+   "ar": "تقديم الأسمدة العضوية وأدوات الحصاد وتأمين سلة الغذاء اليومية لـ 40 أسرة زراعية فقيرة."
+  },
+  "raised": 225000,
+  "target": 300000,
+  "status": "running",
+  "program": "green",
+  "img": "hijau",
+  "lat": -0.5,
+  "lng": 117.15
+ }
+]
